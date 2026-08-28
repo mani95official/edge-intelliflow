@@ -51,7 +51,7 @@ export const Route = createFileRoute("/blog/$slug")({
               "name": "EdgeintelliTech",
               "logo": {
                 "@type": "ImageObject",
-                "url": `${SITE_URL}/favicon.ico`
+                "url": `${SITE_URL}/favicon.svg`
               }
             },
             "mainEntityOfPage": {

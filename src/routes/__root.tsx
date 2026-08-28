@@ -83,10 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "EdgeintelliTech" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@EdgeintelliTech" },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b927f5e5-c3e4-43f1-afd6-265de19b4b81/id-preview-e218eeae--223d8cea-b23c-4852-8b8c-08a5fcde5fcb.lovable.app-1781079538140.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b927f5e5-c3e4-43f1-afd6-265de19b4b81/id-preview-e218eeae--223d8cea-b23c-4852-8b8c-08a5fcde5fcb.lovable.app-1781079538140.png" },
     ],
     links: [
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/favicon.svg",
+      },
       {
         rel: "stylesheet",
         href: appCss,
