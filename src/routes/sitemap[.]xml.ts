@@ -4,7 +4,7 @@ import { services } from "@/lib/services-data";
 import { blogArticles } from "@/lib/blog-data";
 import { trainingCourses } from "@/lib/training-data";
 
-const BASE_URL = "https://astrointelli.com";
+const BASE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

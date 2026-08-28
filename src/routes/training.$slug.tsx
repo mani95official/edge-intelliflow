@@ -12,25 +12,25 @@ export const Route = createFileRoute("/training/$slug")({
     return data;
   },
   head: ({ loaderData }) => {
-    const SITE_URL = "https://astrointelli.com";
+    const SITE_URL = "https://edgeintellitech.com";
     if (!loaderData) {
       return {
         meta: [
-          { title: "Training & Workshops — AstroIntelli" },
+          { title: "Training & Workshops — EdgeintelliTech" },
           { name: "description", content: "Professional engineering training courses." },
         ],
       };
     }
     return {
       meta: [
-        { title: `${loaderData.title} — AstroIntelli Training` },
+        { title: `${loaderData.title} — EdgeintelliTech Training` },
         { name: "description", content: loaderData.subtitle },
-        { property: "og:title", content: `${loaderData.title} — AstroIntelli Training` },
+        { property: "og:title", content: `${loaderData.title} — EdgeintelliTech Training` },
         { property: "og:description", content: loaderData.subtitle },
         { property: "og:type", content: "website" },
         { property: "og:url", content: `${SITE_URL}/training/${loaderData.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: `${loaderData.title} — AstroIntelli Training` },
+        { name: "twitter:title", content: `${loaderData.title} — EdgeintelliTech Training` },
         { name: "twitter:description", content: loaderData.subtitle },
       ],
       links: [{ rel: "canonical", href: `${SITE_URL}/training/${loaderData.slug}` }],
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/training/$slug")({
             "description": loaderData.description,
             "provider": {
               "@type": "EducationalOrganization",
-              "name": "AstroIntelli",
+              "name": "EdgeintelliTech",
               "url": SITE_URL
             },
             "educationalCredentialAwarded": loaderData.credential,

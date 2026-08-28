@@ -2,19 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { GraduationCap, Cpu, Brain, Wifi, Code2, Sigma, CircuitBoard } from "lucide-react";
 import { trainingTopics as topics } from "@/lib/training-data";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/training/")({
   head: () => ({
     meta: [
-      { title: "Training & Workshops — AstroIntelli" },
+      { title: "Training & Workshops — EdgeintelliTech" },
       { name: "description", content: "Industry-focused training in ESP32, embedded systems, Edge AI, TinyML, AIoT and Python for IoT." },
-      { property: "og:title", content: "Training & Workshops — AstroIntelli" },
+      { property: "og:title", content: "Training & Workshops — EdgeintelliTech" },
       { property: "og:description", content: "Practical, project-based training programs for engineers and students." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/training" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Training & Workshops — AstroIntelli" },
+      { name: "twitter:title", content: "Training & Workshops — EdgeintelliTech" },
       { name: "twitter:description", content: "Practical, project-based training in embedded systems and Edge AI." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/training" }],
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/training/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
-          name: "AstroIntelli Training",
+          name: "EdgeintelliTech Training",
           url: SITE_URL + "/training",
           description: "Industry-focused workshops on ESP32, TinyML, Edge AI and AIoT.",
         }),

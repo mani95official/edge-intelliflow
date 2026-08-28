@@ -10,19 +10,19 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import { Logo } from "@/components/logo";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AstroIntelli — Engineering Intelligent Futures" },
+      { title: "EdgeintelliTech — Engineering Intelligent Futures" },
       { name: "description", content: "Embedded systems, Edge AI, and AIoT product development for industrial and healthcare innovation." },
-      { property: "og:title", content: "AstroIntelli — Engineering Intelligent Futures" },
+      { property: "og:title", content: "EdgeintelliTech — Engineering Intelligent Futures" },
       { property: "og:description", content: "Embedded + AI product development from concept to deployment." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AstroIntelli — Engineering Intelligent Futures" },
+      { name: "twitter:title", content: "EdgeintelliTech — Engineering Intelligent Futures" },
       { name: "twitter:description", content: "Embedded + AI product development from concept to deployment." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/" }],
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Organization",
-          name: "AstroIntelli Tech",
+          name: "EdgeintelliTech",
           url: SITE_URL,
           slogan: "Intelligence at the Edge. Innovation Everywhere.",
           description: "Embedded systems, Edge AI, and AIoT product development.",
@@ -455,7 +455,7 @@ function HomePage() {
         <div className="mx-auto grid max-w-7xl gap-16 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
           <div className="md:col-span-5">
             <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-              <span className="text-brand">§</span> 04 — Why AstroIntelli
+              <span className="text-brand">§</span> 04 — Why EdgeintelliTech
             </div>
             <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
               We sit at the intersection of <span className="text-brand">embedded</span> and <span className="italic font-display">AI</span>.

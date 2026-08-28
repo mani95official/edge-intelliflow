@@ -5,12 +5,12 @@ import { useState } from "react";
 import { ServicesSidebar } from "@/components/services-sidebar";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 const s = services.find((x) => x.slug === "product-development")!;
 
 export const Route = createFileRoute("/services/product-development")({
   head: () => {
-    const title = `${s.title} — AstroIntelli Tech`;
+    const title = `${s.title} — EdgeintelliTech`;
     const description = s.overview;
     const url = `${SITE_URL}/services/product-development`;
     return {
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/services/product-development")({
             "@type": "Service",
             name: s.title,
             description: s.overview,
-            provider: { "@type": "Organization", name: "AstroIntelli Tech", url: SITE_URL },
+            provider: { "@type": "Organization", name: "EdgeintelliTech", url: SITE_URL },
             serviceType: s.title,
             areaServed: s.industries,
             url,

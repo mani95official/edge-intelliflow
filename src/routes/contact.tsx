@@ -6,19 +6,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { HUBSPOT_CONFIG, submitHubSpotForm } from "@/lib/hubspot-service";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — AstroIntelli Tech" },
+      { title: "Contact — EdgeintelliTech" },
       { name: "description", content: "Start a project, request a workshop, or talk to our engineering team." },
-      { property: "og:title", content: "Contact — AstroIntelli Tech" },
+      { property: "og:title", content: "Contact — EdgeintelliTech" },
       { property: "og:description", content: "Let's build intelligent products together." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/contact" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Contact — AstroIntelli Tech" },
+      { name: "twitter:title", content: "Contact — EdgeintelliTech" },
       { name: "twitter:description", content: "Let's build intelligent products together." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/contact" }],
@@ -28,9 +28,9 @@ export const Route = createFileRoute("/contact")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact AstroIntelli",
+          name: "Contact EdgeintelliTech",
           url: SITE_URL + "/contact",
-          email: "hello@astrointelli.com",
+          email: "hello@edgeintellitech.com",
           telephone: "+91-87546-33465",
         }),
       },
@@ -99,7 +99,7 @@ function ContactPage() {
     if (success) {
       setSent(true);
     } else {
-      setErrorMsg("Failed to send message. Please check your connection or contact us directly at hello@astrointelli.com.");
+      setErrorMsg("Failed to send message. Please check your connection or contact us directly at hello@edgeintellitech.com.");
     }
   }
 
@@ -128,7 +128,7 @@ function ContactPage() {
                 <Mail className="mt-1 size-4 text-brand" />
                 <div>
                   <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Email</div>
-                  <a href="mailto:hello@astrointelli.com" className="text-lg font-medium hover:text-brand">hello@astrointelli.com</a>
+                  <a href="mailto:hello@edgeintellitech.com" className="text-lg font-medium hover:text-brand">hello@edgeintellitech.com</a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -176,9 +176,8 @@ function ContactPage() {
                       type="text"
                       placeholder="Your name"
                       disabled={isSubmitting}
-                      className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-                        errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-                      }`}
+                      className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                        }`}
                       {...register("name")}
                     />
                     {errors.name && (
@@ -192,9 +191,8 @@ function ContactPage() {
                       type="email"
                       placeholder="you@company.com"
                       disabled={isSubmitting}
-                      className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-                        errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-                      }`}
+                      className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                        }`}
                       {...register("email")}
                     />
                     {errors.email && (
@@ -242,9 +240,8 @@ function ContactPage() {
                     rows={6}
                     disabled={isSubmitting}
                     placeholder="Tell us about the product, problem, or workshop you have in mind."
-                    className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-                      errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-                    }`}
+                    className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                      }`}
                     {...register("message")}
                   />
                   {errors.message && (

@@ -66,7 +66,7 @@ export function TrainingEnquiryForm({ courseTitle, courseSlug }: TrainingEnquiry
     if (success) {
       setSent(true);
     } else {
-      setErrorMsg("Failed to send enquiry. Please check your network connection or email hello@astrointelli.com.");
+      setErrorMsg("Failed to send enquiry. Please check your network connection or email hello@edgeintellitech.com.");
     }
   };
 
@@ -103,9 +103,8 @@ export function TrainingEnquiryForm({ courseTitle, courseSlug }: TrainingEnquiry
               type="text"
               disabled={isSubmitting}
               placeholder="Your name"
-              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-                errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-              }`}
+              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                }`}
               {...register("name")}
             />
             {errors.name && (
@@ -121,9 +120,8 @@ export function TrainingEnquiryForm({ courseTitle, courseSlug }: TrainingEnquiry
               type="email"
               disabled={isSubmitting}
               placeholder="you@company.com"
-              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-                errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-              }`}
+              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                }`}
               {...register("email")}
             />
             {errors.email && (
@@ -141,9 +139,8 @@ export function TrainingEnquiryForm({ courseTitle, courseSlug }: TrainingEnquiry
               id="enquiry-company"
               disabled={isSubmitting}
               placeholder="Company / University"
-              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-                errors.company ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-              }`}
+              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.company ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                }`}
               {...register("company")}
             />
             {errors.company && (
@@ -157,9 +154,8 @@ export function TrainingEnquiryForm({ courseTitle, courseSlug }: TrainingEnquiry
             <select
               id="enquiry-team-size"
               disabled={isSubmitting}
-              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground cursor-pointer ${
-                errors.teamSize ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-              }`}
+              className={`w-full border bg-background px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground cursor-pointer ${errors.teamSize ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                }`}
               {...register("teamSize")}
             >
               <option value="1">Just Me (1 Person)</option>
@@ -183,9 +179,8 @@ export function TrainingEnquiryForm({ courseTitle, courseSlug }: TrainingEnquiry
             rows={4}
             disabled={isSubmitting}
             placeholder="Describe your learning goals, background expertise, hardware kit shipping needs, or specific timeline constraints."
-            className={`w-full border bg-background p-4 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
-              errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-            }`}
+            className={`w-full border bg-background p-4 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+              }`}
             {...register("message")}
           />
           {errors.message && (

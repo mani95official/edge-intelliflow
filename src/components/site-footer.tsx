@@ -44,7 +44,7 @@ export function SiteFooter() {
           <div className="md:col-span-3">
             <h4 className="text-xs font-mono uppercase tracking-widest text-background/50">Contact</h4>
             <ul className="mt-4 space-y-3 text-sm text-background/80">
-              <li>hello@astrointelli.com</li>
+              <li>hello@edgeintellitech.com</li>
               <li>Ramanys Mayuri, Saravanampatti, Coimbatore - 641035, Tamil Nadu, India</li>
             </ul>
             <Link
@@ -56,7 +56,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-16 flex flex-col gap-3 border-t border-background/10 pt-6 text-xs text-background/50 md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} AstroIntelli Tech. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} EdgeintelliTech. All rights reserved.</span>
           <div className="flex gap-4">
             <Link to="/privacy" className="hover:text-brand transition-colors">Privacy Policy</Link>
             <span>•</span>

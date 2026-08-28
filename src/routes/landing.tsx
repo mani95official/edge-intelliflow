@@ -7,7 +7,7 @@ import { Cpu, Brain, Radio, ShieldCheck, ArrowUpRight, Loader2, CheckCircle2, Ch
 import { HUBSPOT_CONFIG, submitHubSpotForm } from "@/lib/hubspot-service";
 import { Logo } from "@/components/logo";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 const landingSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -22,9 +22,9 @@ type LandingFormData = z.infer<typeof landingSchema>;
 export const Route = createFileRoute("/landing")({
   head: () => ({
     meta: [
-      { title: "Specialist Edge AI & Embedded Systems Development — AstroIntelli" },
+      { title: "Specialist Edge AI & Embedded Systems Development — EdgeintelliTech" },
       { name: "description", content: "Accelerate your hardware project. On-device TinyML models, ESP32/STM32 firmware, and secure IoT engineering." },
-      { property: "og:title", content: "Specialist Edge AI & Embedded Systems Development — AstroIntelli" },
+      { property: "og:title", content: "Specialist Edge AI & Embedded Systems Development — EdgeintelliTech" },
       { property: "og:description", content: "Accelerate your hardware project. On-device TinyML models, ESP32/STM32 firmware, and secure IoT engineering." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/landing" },
@@ -79,7 +79,7 @@ function LandingPage() {
     if (success) {
       setSent(true);
     } else {
-      setErrorMsg("Submission failed. Please check your network connection or email hello@astrointelli.com.");
+      setErrorMsg("Submission failed. Please check your network connection or email hello@edgeintellitech.com.");
     }
   };
 
@@ -108,19 +108,19 @@ function LandingPage() {
       {/* Main Campaign Hero & Lead Card */}
       <main className="relative z-10 mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          
+
           {/* Left Column: Value Prop & Bullet Points */}
           <div className="lg:col-span-7 space-y-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/5 px-3 py-1 text-[10px] font-mono text-brand uppercase tracking-widest">
               <span className="inline-block size-1.5 rounded-full bg-brand animate-pulse" />
               Specialist Hardware + AI Consulting
             </div>
-            
+
             <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl text-white">
               Specialized engineering.<br />
               <span className="text-brand">On-device intelligence.</span>
             </h1>
-            
+
             <p className="max-w-2xl text-base md:text-lg text-gray-400 font-light leading-relaxed">
               We design robust embedded hardware, train and quantize TinyML models, and build cloud-connected enterprise AIoT systems that run securely on the edge.
             </p>
@@ -185,7 +185,7 @@ function LandingPage() {
           <div className="lg:col-span-5 relative">
             {/* Glowing Accent Border around the Card */}
             <div className="absolute -inset-px rounded-xl bg-gradient-to-r from-brand to-teal-500 opacity-20 blur" />
-            
+
             <div className="relative rounded-xl border border-gray-800 bg-gray-950/90 p-8 shadow-2xl backdrop-blur-sm">
               {sent ? (
                 <div className="flex flex-col items-center text-center py-10 space-y-4 animate-rise">
@@ -222,9 +222,8 @@ function LandingPage() {
                         type="text"
                         disabled={isSubmitting}
                         placeholder="Your name"
-                        className={`w-full border bg-gray-900 px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${
-                          errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
-                        }`}
+                        className={`w-full border bg-gray-900 px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
+                          }`}
                         {...register("name")}
                       />
                       {errors.name && (
@@ -241,9 +240,8 @@ function LandingPage() {
                         type="email"
                         disabled={isSubmitting}
                         placeholder="you@company.com"
-                        className={`w-full border bg-gray-900 px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${
-                          errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
-                        }`}
+                        className={`w-full border bg-gray-900 px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
+                          }`}
                         {...register("email")}
                       />
                       {errors.email && (
@@ -260,9 +258,8 @@ function LandingPage() {
                         type="text"
                         disabled={isSubmitting}
                         placeholder="Organization / Company"
-                        className={`w-full border bg-gray-900 px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${
-                          errors.company ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
-                        }`}
+                        className={`w-full border bg-gray-900 px-4 py-3 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${errors.company ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
+                          }`}
                         {...register("company")}
                       />
                       {errors.company && (
@@ -296,9 +293,8 @@ function LandingPage() {
                         rows={4}
                         disabled={isSubmitting}
                         placeholder="Briefly describe your hardware stack, sensors, target battery life, or AI requirements..."
-                        className={`w-full border bg-gray-900 p-4 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${
-                          errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
-                        }`}
+                        className={`w-full border bg-gray-900 p-4 text-sm outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-white placeholder-gray-600 ${errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-gray-800 focus:border-brand"
+                          }`}
                         {...register("message")}
                       />
                       {errors.message && (
@@ -341,7 +337,7 @@ function LandingPage() {
       {/* Trust Footer */}
       <footer className="relative z-10 border-t border-gray-900 bg-gray-950/80 py-10">
         <div className="mx-auto max-w-7xl px-5 text-center text-xs text-gray-600 font-mono">
-          &copy; {new Date().getFullYear()} AstroIntelli Tech. All rights reserved. | Security: Flash Encrypted & TLS Socket Handshakes.
+          &copy; {new Date().getFullYear()} EdgeintelliTech. All rights reserved. | Security: Flash Encrypted & TLS Socket Handshakes.
         </div>
       </footer>
     </div>

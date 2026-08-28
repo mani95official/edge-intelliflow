@@ -11,25 +11,25 @@ export const Route = createFileRoute("/blog/$slug")({
     return data;
   },
   head: ({ loaderData }) => {
-    const SITE_URL = "https://astrointelli.com";
+    const SITE_URL = "https://edgeintellitech.com";
     if (!loaderData) {
       return {
         meta: [
-          { title: "Insights & Articles — AstroIntelli" },
+          { title: "Insights & Articles — EdgeintelliTech" },
           { name: "description", content: "Technical deep-dives, industry perspectives, and engineering guides." },
         ],
       };
     }
     return {
       meta: [
-        { title: `${loaderData.title} — AstroIntelli Insights` },
+        { title: `${loaderData.title} — EdgeintelliTech Insights` },
         { name: "description", content: loaderData.subtitle },
-        { property: "og:title", content: `${loaderData.title} — AstroIntelli Insights` },
+        { property: "og:title", content: `${loaderData.title} — EdgeintelliTech Insights` },
         { property: "og:description", content: loaderData.subtitle },
         { property: "og:type", content: "article" },
         { property: "og:url", content: `${SITE_URL}/blog/${loaderData.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: `${loaderData.title} — AstroIntelli Insights` },
+        { name: "twitter:title", content: `${loaderData.title} — EdgeintelliTech Insights` },
         { name: "twitter:description", content: loaderData.subtitle },
       ],
       links: [{ rel: "canonical", href: `${SITE_URL}/blog/${loaderData.slug}` }],
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/blog/$slug")({
             },
             "publisher": {
               "@type": "Organization",
-              "name": "AstroIntelli",
+              "name": "EdgeintelliTech",
               "logo": {
                 "@type": "ImageObject",
                 "url": `${SITE_URL}/favicon.ico`
@@ -139,7 +139,7 @@ function BlogPostComponent() {
         <section className="rounded-xl border border-brand/30 bg-foreground text-background p-8 md:p-10 space-y-6 shadow-lg">
           <div className="flex items-center gap-2 text-brand font-mono text-xs uppercase tracking-widest">
             <ShieldCheck className="size-5" />
-            <span>AstroIntelli Engineering Engagement</span>
+            <span>EdgeintelliTech Engineering Engagement</span>
           </div>
 
           <h2 className="text-2xl font-semibold tracking-tight md:text-3xl leading-tight text-white">
@@ -163,7 +163,7 @@ function BlogPostComponent() {
               className="inline-flex items-center justify-center gap-2 border border-background/20 text-background hover:bg-background/10 font-semibold text-sm px-6 py-4"
             >
               <Mail className="size-4" />
-              Inquire via Hello@astrointelli.com
+              Inquire via Hello@edgeintellitech.com
             </Link>
           </div>
         </section>

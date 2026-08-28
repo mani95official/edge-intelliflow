@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Scale } from "lucide-react";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms & Conditions — AstroIntelli" },
-      { name: "description", content: "Terms of Service and Conditions for AstroIntelli consulting and workshops." },
-      { property: "og:title", content: "Terms & Conditions — AstroIntelli" },
+      { title: "Terms & Conditions — EdgeintelliTech" },
+      { name: "description", content: "Terms of Service and Conditions for EdgeintelliTech consulting and workshops." },
+      { property: "og:title", content: "Terms & Conditions — EdgeintelliTech" },
       { property: "og:description", content: "Terms of Service and Conditions." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/terms" },
@@ -48,13 +48,13 @@ function TermsPage() {
         </header>
 
         <p className="text-lg text-foreground/80">
-          Welcome to AstroIntelli. By accessing our website, booking custom consulting services, or enrolling in our training workshops, you agree to comply with and be bound by the following terms.
+          Welcome to EdgeintelliTech. By accessing our website, booking custom consulting services, or enrolling in our training workshops, you agree to comply with and be bound by the following terms.
         </p>
 
         <section className="space-y-4 text-sm md:text-base">
           <h2 className="text-xl font-semibold text-foreground tracking-tight">1. Services & Engagements</h2>
           <p>
-            AstroIntelli Tech provides custom firmware development, hardware layout consulting, Edge AI integration, and systems architecture services. Each project is subject to a signed Master Services Agreement (MSA) or Statement of Work (SOW) outlining delivery milestones, licensing rights, and specific payment parameters.
+            EdgeintelliTech provides custom firmware development, hardware layout consulting, Edge AI integration, and systems architecture services. Each project is subject to a signed Master Services Agreement (MSA) or Statement of Work (SOW) outlining delivery milestones, licensing rights, and specific payment parameters.
           </p>
         </section>
 
@@ -64,7 +64,7 @@ function TermsPage() {
             Enrollment in our workshops (such as ESP32 Programming, TinyML, or AIoT Development) is subject to availability and payment in full before the cohort starts. Course syllabus, hardware kit provisions, and access keys are provided for educational purposes only.
           </p>
           <p>
-            All training materials (slide decks, custom example firmware, and project code blocks) are the copyrighted intellectual property of AstroIntelli and cannot be reproduced, resold, or redistributed without written authorization.
+            All training materials (slide decks, custom example firmware, and project code blocks) are the copyrighted intellectual property of EdgeintelliTech and cannot be reproduced, resold, or redistributed without written authorization.
           </p>
         </section>
 
@@ -78,7 +78,7 @@ function TermsPage() {
         <section className="space-y-4 text-sm md:text-base">
           <h2 className="text-xl font-semibold text-foreground tracking-tight">4. Limitation of Liability</h2>
           <p>
-            AstroIntelli is not liable for hardware damages, data loss, network outages, or production downtime caused by the deployment of raw beta code, firmware prototypes, or experimental models in active production environments. Production deployments must undergo complete engineering verification by the client.
+            EdgeintelliTech is not liable for hardware damages, data loss, network outages, or production downtime caused by the deployment of raw beta code, firmware prototypes, or experimental models in active production environments. Production deployments must undergo complete engineering verification by the client.
           </p>
         </section>
 

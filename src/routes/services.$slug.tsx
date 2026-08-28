@@ -3,7 +3,7 @@ import { ArrowUpRight, Check, ArrowLeft } from "lucide-react";
 import { services, type Service } from "@/lib/services-data";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/services/$slug")({
   },
   head: ({ loaderData, params }) => {
     const s = loaderData?.service;
-    const title = s ? `${s.title} — AstroIntelli Tech` : "Service — AstroIntelli";
+    const title = s ? `${s.title} — EdgeintelliTech` : "Service — EdgeintelliTech";
     const description = s ? s.overview : "Service detail.";
     const url = `${SITE_URL}/services/${params.slug}`;
     return {
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/services/$slug")({
               "@type": "Service",
               name: s.title,
               description: s.overview,
-              provider: { "@type": "Organization", name: "AstroIntelli Tech", url: SITE_URL },
+              provider: { "@type": "Organization", name: "EdgeintelliTech", url: SITE_URL },
               serviceType: s.title,
               areaServed: s.industries,
               url,

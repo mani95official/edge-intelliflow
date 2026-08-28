@@ -3,19 +3,19 @@ import { Cpu, Brain, Activity, Settings, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { blogArticles as articles } from "@/lib/blog-data";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Edge AI & AIoT Strategy Blog — AstroIntelli" },
+      { title: "Edge AI & AIoT Strategy Blog — EdgeintelliTech" },
       { name: "description", content: "High-intent engineering insights on Edge AI, TinyML, industrial predictive maintenance, and medical IoT architectures." },
-      { property: "og:title", content: "Edge AI & AIoT Strategy Blog — AstroIntelli" },
+      { property: "og:title", content: "Edge AI & AIoT Strategy Blog — EdgeintelliTech" },
       { property: "og:description", content: "Actionable strategy and technical guides for product directors and engineering leads." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/blog" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Edge AI & AIoT Strategy Blog — AstroIntelli" },
+      { name: "twitter:title", content: "Edge AI & AIoT Strategy Blog — EdgeintelliTech" },
       { name: "twitter:description", content: "Engineering insights on Edge AI and industrial IoT architectures." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/blog" }],
@@ -124,7 +124,7 @@ function BlogIndexPage() {
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28 grid gap-8 md:grid-cols-12 items-center">
           <div className="md:col-span-8 space-y-4">
             <div className="text-xs font-mono uppercase tracking-widest text-brand">
-              Partner with AstroIntelli
+              Partner with EdgeintelliTech
             </div>
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl max-w-2xl leading-none">
               Need on-device intelligence for your hardware?

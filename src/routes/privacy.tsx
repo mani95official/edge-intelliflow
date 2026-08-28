@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Shield } from "lucide-react";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — AstroIntelli" },
-      { name: "description", content: "Privacy Policy and data protection terms for AstroIntelli Technologies." },
-      { property: "og:title", content: "Privacy Policy — AstroIntelli" },
+      { title: "Privacy Policy — EdgeintelliTech" },
+      { name: "description", content: "Privacy Policy and data protection terms for EdgeintelliTech." },
+      { property: "og:title", content: "Privacy Policy — EdgeintelliTech" },
       { property: "og:description", content: "Privacy Policy and data protection terms." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/privacy" },
@@ -48,13 +48,13 @@ function PrivacyPolicyPage() {
         </header>
 
         <p className="text-lg text-foreground/80">
-          At AstroIntelli, we take data privacy and security seriously. This Privacy Policy details how we collect, process, and protect client, workshop participant, and website visitor data.
+          At EdgeintelliTech, we take data privacy and security seriously. This Privacy Policy details how we collect, process, and protect client, workshop participant, and website visitor data.
         </p>
 
         <section className="space-y-4 text-sm md:text-base">
           <h2 className="text-xl font-semibold text-foreground tracking-tight">1. Information We Collect</h2>
           <p>
-            We collect information you provide directly to us, such as when you fill out a contact form, request a custom syllabus, register for a training cohort, or email hello@astrointelli.com. This includes:
+            We collect information you provide directly to us, such as when you fill out a contact form, request a custom syllabus, register for a training cohort, or email hello@edgeintellitech.com. This includes:
           </p>
           <ul className="list-disc pl-6 space-y-2">
             <li>Name, email address, job title, and organization.</li>
@@ -77,7 +77,7 @@ function PrivacyPolicyPage() {
         <section className="space-y-4 text-sm md:text-base">
           <h2 className="text-xl font-semibold text-foreground tracking-tight">3. Edge AI & Telemetry Privacy</h2>
           <p>
-            For client projects incorporating Edge AI and AIoT architectures, AstroIntelli adheres to strict raw data localization principles. Raw sensor data (such as voice, audio, or vibration waveforms) processed locally by edge nodes is never collected or stored on our cloud systems unless explicitly requested by the client for model training purposes under a specific Non-Disclosure Agreement (NDA).
+            For client projects incorporating Edge AI and AIoT architectures, EdgeintelliTech adheres to strict raw data localization principles. Raw sensor data (such as voice, audio, or vibration waveforms) processed locally by edge nodes is never collected or stored on our cloud systems unless explicitly requested by the client for model training purposes under a specific Non-Disclosure Agreement (NDA).
           </p>
         </section>
 
@@ -93,7 +93,7 @@ function PrivacyPolicyPage() {
           <p>
             For questions about this policy or to request data erasure, please contact us at:
             <br />
-            <strong>Email:</strong> hello@astrointelli.com
+            <strong>Email:</strong> hello@edgeintellitech.com
             <br />
             <strong>Address:</strong> Ramanys Mayuri, Saravanampatti, Coimbatore - 641035, Tamil Nadu, India.
           </p>

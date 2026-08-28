@@ -6,12 +6,12 @@ import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Legend } fro
 import { ServicesSidebar } from "@/components/services-sidebar";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-const SITE_URL = "https://astrointelli.com";
+const SITE_URL = "https://edgeintellitech.com";
 const s = services.find((x) => x.slug === "edge-ai-tinyml")!;
 
 export const Route = createFileRoute("/services/edge-ai-tinyml")({
   head: () => {
-    const title = `${s.title} — AstroIntelli Tech`;
+    const title = `${s.title} — EdgeintelliTech`;
     const description = s.overview;
     const url = `${SITE_URL}/services/edge-ai-tinyml`;
     return {
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/services/edge-ai-tinyml")({
             "@type": "Service",
             name: s.title,
             description: s.overview,
-            provider: { "@type": "Organization", name: "AstroIntelli Tech", url: SITE_URL },
+            provider: { "@type": "Organization", name: "EdgeintelliTech", url: SITE_URL },
             serviceType: s.title,
             areaServed: s.industries,
             url,

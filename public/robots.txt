@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://astrointelli.com/sitemap.xml
+Sitemap: https://edgeintellitech.com/sitemap.xml
