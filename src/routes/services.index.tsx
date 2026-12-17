@@ -7,15 +7,16 @@ const SITE_URL = "https://edgeintellitech.com";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "Services — EdgeintelliTech" },
-      { name: "description", content: "Embedded systems, Edge AI, AIoT, cloud, mobile, industrial automation, and healthcare technology services." },
+      { title: "Services — Software, Rapid Delivery, AI & IoT | EdgeintelliTech" },
+      { name: "description", content: "Enterprise Software Services, Rapid Software Development, AI Model Development, IoT Development, and Smart Device Development for Home, Industry, and Agriculture." },
       { property: "og:title", content: "Services — EdgeintelliTech" },
-      { property: "og:description", content: "Eight capability areas across embedded, AI, IoT and cloud." },
+      { property: "og:description", content: "Next.js, Node.js, Python, AI Model Development, and Smart IoT Device Engineering." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/services" },
+      { property: "og:image", content: SITE_URL + "/images/service-software-rapid.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Services — EdgeintelliTech" },
-      { name: "twitter:description", content: "Eight capability areas across embedded, AI, IoT and cloud." },
+      { name: "twitter:description", content: "Software Services, Rapid Development, AI Models & IoT Engineering." },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/services" }],
     scripts: [
@@ -40,84 +41,95 @@ export const Route = createFileRoute("/services/")({
 function ServicesPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-background">
-        <div className="relative mx-auto max-w-7xl px-5 pt-24 pb-16 md:px-8 md:pt-32">
-          <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            <span className="text-brand">§</span> Services / 01 — 08
+      <section className="bg-background pt-12 pb-8 md:pt-16">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-card px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-brand shadow-sm">
+              § Services / 01 — 05
+            </span>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
+              Enterprise <span className="text-brand">Software, AI &amp; IoT</span> Services.
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
+              From Rapid Software Development in Next.js, Node.js, and Python to custom AI models and Smart Device Engineering for Home, Industry, and Agriculture.
+            </p>
           </div>
-          <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl">
-            Capabilities for <span className="text-brand">intelligent</span> products.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Eight focused practice areas — combined, they take an idea from PCB sketch to a fleet of devices learning in the field.
-          </p>
         </div>
       </section>
 
-      <section>
-        <ul className="mx-auto max-w-7xl divide-y divide-border border-b border-border px-5 md:px-8">
+      <section className="bg-background py-10 md:py-14">
+        <div className="mx-auto max-w-7xl space-y-8 px-5 md:px-8">
           {services.map((s) => (
-            <li key={s.slug} id={s.slug} className="scroll-mt-24 py-16 md:py-24">
+            <div key={s.slug} id={s.slug} className="scroll-mt-24 rounded-3xl bg-card p-6 shadow-sm md:p-10">
               <div className="grid gap-10 md:grid-cols-12">
                 <div className="md:col-span-5">
                   <Link
                     to={`/services/${s.slug}` as any}
-                    className="inline-flex items-center gap-2 border border-brand-tint bg-brand-soft px-2 py-1 font-mono text-sm text-brand"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1 font-mono text-xs font-semibold text-brand"
                   >
                     {s.number} →
                   </Link>
-                  <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-                    <Link
-                      to={`/services/${s.slug}` as any}
-                      className="bg-gradient-to-r from-foreground to-foreground bg-[length:0_2px] bg-left-bottom bg-no-repeat transition-[background-size] hover:bg-[length:100%_2px]"
-                    >
+                  <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+                    <Link to={`/services/${s.slug}` as any} className="hover:text-brand">
                       {s.title}
                     </Link>
                   </h2>
-                  <p className="mt-3 font-display italic text-muted-foreground md:text-lg">{s.tagline}</p>
-                  <p className="mt-6 text-muted-foreground">{s.description}</p>
-                  <div className="mt-8 flex flex-wrap gap-4">
+                  <p className="mt-2 font-display italic text-muted-foreground md:text-base">{s.tagline}</p>
+                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">{s.description}</p>
+                  <div className="mt-8 flex flex-wrap gap-3">
                     <Link
                       to={`/services/${s.slug}` as any}
-                      className="inline-flex items-center gap-2 bg-foreground px-5 py-3 text-sm font-medium text-background hover:-translate-y-0.5 transition-transform"
+                      className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-brand"
                     >
                       View details <ArrowUpRight className="size-4" />
                     </Link>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2 border border-brand-tint bg-brand-soft px-5 py-3 text-sm font-medium text-brand hover:border-brand"
+                      className="inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground hover:bg-foreground hover:text-background"
                     >
                       Discuss this service
                     </Link>
                   </div>
                 </div>
-                <Link
-                  to={`/services/${s.slug}` as any}
-                  className="md:col-span-7 group block"
-                >
-                  <ul className="grid gap-px overflow-hidden border border-brand-tint bg-brand-tint/40 sm:grid-cols-2 transition-colors group-hover:bg-brand/10">
-                    {s.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 bg-background p-5">
-                        <Check className="mt-0.5 size-4 shrink-0 text-brand" />
-                        <span className="text-sm">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Link>
+                <div className="md:col-span-7 space-y-6">
+                  <div className="overflow-hidden rounded-2xl bg-background">
+                    <img
+                      src={s.image}
+                      alt={s.imageAlt}
+                      className="aspect-[16/9] w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <Link to={`/services/${s.slug}` as any} className="block">
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                      {s.items.map((item) => (
+                        <li key={item} className="flex items-start gap-3 rounded-2xl bg-background p-4">
+                          <Check className="mt-0.5 size-4 shrink-0 text-brand" />
+                          <span className="text-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Link>
+                </div>
               </div>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section className="bg-foreground text-background">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-20 md:flex-row md:items-end md:px-8">
-          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
-            Not sure which fits? <span className="text-brand">Tell us the problem.</span>
-          </h2>
-          <Link to="/contact" className="inline-flex items-center gap-2 border border-background/30 px-6 py-4 text-sm font-medium hover:bg-brand hover:border-brand">
-            Talk to engineering →
-          </Link>
+      <section className="bg-background pt-6 pb-16">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-foreground p-8 text-background md:flex-row md:items-center md:p-14">
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
+              Not sure which fits? <span className="text-brand-tint">Tell us the problem.</span>
+            </h2>
+            <Link
+              to="/contact"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-card px-7 py-4 text-sm font-medium text-foreground hover:bg-brand hover:text-white"
+            >
+              Talk to engineering <ArrowUpRight className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </>

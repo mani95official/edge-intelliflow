@@ -39,7 +39,17 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const interestsList = ["Embedded", "Edge AI / TinyML", "AIoT", "Cloud / Backend", "Mobile / Web", "Training"];
+const interestsList = [
+  "Software Services (Next.js / Node.js / Python)",
+  "Rapid Software Development",
+  "AI Model Development",
+  "IoT & Smart Device Development",
+  "DMC360deg Software",
+  "Real Estate 3D Plot & CRM",
+  "Virtual Material Studio",
+  "POS – Multi-Store Management System",
+  "JalTrack / Solar Agriculture IoT",
+];
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
@@ -105,79 +115,100 @@ function ContactPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-background">
-        <div className="relative mx-auto max-w-7xl px-5 pt-24 pb-16 md:px-8 md:pt-32">
-          <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            <span className="text-brand">§</span> Contact
+      <section className="bg-background pt-12 pb-8 md:pt-16">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-card px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-brand shadow-sm">
+              § Contact Us
+            </span>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
+              Let's build something <span className="text-brand">intelligent</span>.
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
+              Tell us about your software platform, product demo request, or IoT project. We typically respond within one business day.
+            </p>
           </div>
-          <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl">
-            Let's build something <span className="text-brand">intelligent</span>.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Tell us about your product, problem or idea. We typically respond within one business day.
-          </p>
         </div>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl gap-px overflow-hidden border-x border-border bg-border md:grid-cols-12">
-          <div className="bg-background p-8 md:col-span-4 md:p-12">
-            <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">§ Direct</div>
-            <ul className="mt-8 space-y-8">
+      <section className="bg-background pt-6 pb-20">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-12 md:px-8">
+          <div className="rounded-3xl bg-card p-8 shadow-sm md:col-span-4 md:p-10">
+            <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-mono uppercase tracking-widest text-brand">
+              Direct Contact
+            </span>
+            <ul className="mt-8 space-y-7">
               <li className="flex items-start gap-3">
-                <Mail className="mt-1 size-4 text-brand" />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-brand">
+                  <Mail className="size-4" />
+                </div>
                 <div>
                   <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Email</div>
-                  <a href="mailto:hello@edgeintellitech.com" className="text-lg font-medium hover:text-brand">hello@edgeintellitech.com</a>
+                  <a href="mailto:hello@edgeintellitech.com" className="text-base font-medium hover:text-brand">
+                    hello@edgeintellitech.com
+                  </a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-1 size-4 text-brand" />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-brand">
+                  <Phone className="size-4" />
+                </div>
                 <div>
                   <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Phone</div>
-                  <a href="tel:+918754633465" className="text-lg font-medium hover:text-brand">+91 87546 33465</a>
+                  <a href="tel:+918754633465" className="text-base font-medium hover:text-brand">
+                    +91 87546 33465
+                  </a>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-1 size-4 text-brand" />
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-brand">
+                  <MapPin className="size-4" />
+                </div>
                 <div>
                   <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Location</div>
-                  <div className="text-lg font-medium">Ramanys Mayuri, Saravanampatti, Coimbatore - 641035, Tamil Nadu, India</div>
+                  <div className="text-sm leading-relaxed font-medium">
+                    Ramanys Mayuri, Saravanampatti, Coimbatore - 641035, Tamil Nadu, India
+                  </div>
                 </div>
               </li>
             </ul>
-            <div className="mt-12 border-t border-border pt-8">
+            <div className="mt-10 border-t border-border pt-6">
               <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Response time</div>
-              <div className="mt-2 flex items-center gap-2 text-sm">
-                <span className="inline-block size-1.5 rounded-full bg-brand animate-blink" />
+              <div className="mt-2 flex items-center gap-2 text-sm font-medium">
+                <span className="inline-block size-2 rounded-full bg-brand" />
                 Within 1 business day
               </div>
             </div>
           </div>
 
-          <div className="bg-background p-8 md:col-span-8 md:p-12">
+          <div className="rounded-3xl bg-card p-8 shadow-sm md:col-span-8 md:p-10">
             {sent ? (
-              <div className="flex h-full flex-col items-start justify-center">
-                <div className="font-mono text-xs uppercase tracking-widest text-brand">Sent ✓</div>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Thanks — we'll be in touch.</h2>
-                <p className="mt-4 text-muted-foreground">We've received your message and a member of the team will reply shortly.</p>
+              <div className="flex h-full flex-col items-start justify-center py-8">
+                <span className="rounded-full bg-brand-soft px-3.5 py-1 font-mono text-xs uppercase tracking-widest text-brand">
+                  Sent ✓
+                </span>
+                <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+                  Thanks — we'll be in touch.
+                </h2>
+                <p className="mt-3 text-muted-foreground">
+                  We've received your message and a member of our engineering team will reply shortly.
+                </p>
               </div>
             ) : (
-              <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="grid gap-6"
-                noValidate
-              >
+              <form onSubmit={handleSubmit(onSubmit)} className="grid gap-6" noValidate>
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-1">Name *</label>
+                    <label htmlFor="contact-name" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-2">
+                      Name *
+                    </label>
                     <input
                       id="contact-name"
                       type="text"
                       placeholder="Your name"
                       disabled={isSubmitting}
-                      className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-                        }`}
+                      className={`w-full rounded-xl border bg-background p-4 text-sm outline-none focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
+                        errors.name ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                      }`}
                       {...register("name")}
                     />
                     {errors.name && (
@@ -185,14 +216,17 @@ function ContactPage() {
                     )}
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-1">Email *</label>
+                    <label htmlFor="contact-email" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-2">
+                      Email *
+                    </label>
                     <input
                       id="contact-email"
                       type="email"
                       placeholder="you@company.com"
                       disabled={isSubmitting}
-                      className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-                        }`}
+                      className={`w-full rounded-xl border bg-background p-4 text-sm outline-none focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
+                        errors.email ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                      }`}
                       {...register("email")}
                     />
                     {errors.email && (
@@ -202,13 +236,15 @@ function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-company" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-1">Company</label>
+                  <label htmlFor="contact-company" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-2">
+                    Company
+                  </label>
                   <input
                     id="contact-company"
                     type="text"
                     placeholder="Company / Organisation"
                     disabled={isSubmitting}
-                    className="w-full border border-border bg-background p-4 text-base outline-none focus:border-brand focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground"
+                    className="w-full rounded-xl border border-border bg-background p-4 text-sm outline-none focus:border-brand focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground"
                     {...register("company")}
                   />
                 </div>
@@ -225,7 +261,7 @@ function ContactPage() {
                           disabled={isSubmitting}
                           {...register("interests")}
                         />
-                        <span className="inline-block border border-border px-4 py-2 text-sm transition-colors peer-checked:bg-brand peer-checked:text-white peer-checked:border-brand hover:border-foreground peer-disabled:opacity-50 text-foreground bg-background">
+                        <span className="inline-block rounded-full border border-border bg-background px-4 py-2 text-xs font-medium peer-checked:bg-foreground peer-checked:text-background peer-checked:border-foreground hover:border-foreground peer-disabled:opacity-50 text-foreground">
                           {i}
                         </span>
                       </label>
@@ -234,14 +270,17 @@ function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-1">Project brief *</label>
+                  <label htmlFor="message" className="text-xs font-mono uppercase tracking-widest text-muted-foreground block mb-2">
+                    Project brief *
+                  </label>
                   <textarea
                     id="message"
-                    rows={6}
+                    rows={5}
                     disabled={isSubmitting}
-                    placeholder="Tell us about the product, problem, or workshop you have in mind."
-                    className={`w-full border bg-background p-4 text-base outline-none transition-colors focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
-                      }`}
+                    placeholder="Tell us about the product, problem, or demo you have in mind."
+                    className={`w-full rounded-xl border bg-background p-4 text-sm outline-none focus:ring-1 focus:ring-brand disabled:opacity-50 text-foreground ${
+                      errors.message ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "border-border focus:border-brand"
+                    }`}
                     {...register("message")}
                   />
                   {errors.message && (
@@ -250,7 +289,7 @@ function ContactPage() {
                 </div>
 
                 {errorMsg && (
-                  <div className="border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400 animate-fade-in font-mono">
+                  <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-500 font-mono">
                     {errorMsg}
                   </div>
                 )}
@@ -258,7 +297,7 @@ function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group inline-flex w-fit items-center gap-3 bg-foreground px-6 py-4 text-sm font-medium text-background transition-transform hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 cursor-pointer"
+                  className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background hover:bg-brand disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -268,7 +307,7 @@ function ContactPage() {
                   ) : (
                     <>
                       Send message
-                      <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
+                      <ArrowUpRight className="size-4" />
                     </>
                   )}
                 </button>

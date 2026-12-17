@@ -4,6 +4,8 @@ export type Service = {
   title: string;
   tagline: string;
   description: string;
+  image: string;
+  imageAlt: string;
   items: string[];
   overview: string;
   outcomes: string[];
@@ -15,364 +17,243 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "embedded-systems",
+    slug: "software-services",
     number: "01",
-    title: "Embedded Systems Development",
-    tagline: "From silicon to system",
+    title: "Software Services",
+    tagline: "Enterprise web platforms, APIs & cloud systems",
     description:
-      "Design and development of embedded solutions for industrial, healthcare, and consumer applications.",
+      "End-to-end enterprise software engineering using Next.js, Node.js, and Python — built for scalability, security, and long-term operational reliability.",
+    image: "/images/service-software-rapid.jpg",
+    imageAlt: "Enterprise software development team building Next.js, Node.js, and Python applications",
     items: [
-      "ESP32 Development",
-      "STM32 Development",
-      "Arduino Prototyping",
-      "Sensor Integration",
-      "Firmware Development",
-      "Device Optimization",
+      "Next.js Web Applications",
+      "Node.js Backend & Microservices",
+      "Python APIs & Data Pipelines",
+      "Multi-Tenant SaaS Platforms",
+      "Enterprise ERP & CRM Systems",
+      "Cloud Architecture & DevOps",
     ],
     overview:
-      "Production-grade embedded systems on ESP32, STM32 and Arduino — from schematic decisions to OTA-ready firmware on certified hardware.",
+      "We architect and deliver mission-critical web applications, SaaS products, and enterprise software platforms using Next.js, Node.js, and Python. Every system is engineered with clean architecture, SEO-ready server rendering, and maintainable codebases.",
     outcomes: [
-      "Low-power firmware optimised for battery life",
-      "Robust drivers for sensors, actuators and radios",
-      "OTA update pipelines and secure boot",
-      "Manufacturable hardware with bring-up support",
+      "High-performance Next.js frontends with SSR and SEO optimization",
+      "Scalable Node.js and Python backend services and REST/GraphQL APIs",
+      "Role-based multi-tenant architectures ready for enterprise customers",
+      "Automated CI/CD, observability, and cloud deployment pipelines",
     ],
     process: [
-      { step: "Requirements & MCU selection", desc: "Match silicon to constraints — power, cost, certification." },
-      { step: "Schematic & firmware bring-up", desc: "Peripherals, drivers, RTOS scaffolding, debug harness." },
-      { step: "Optimisation & hardening", desc: "Power profiling, fault tolerance, watchdogs, secure boot." },
-      { step: "Production & OTA", desc: "Provisioning, factory test, OTA channels and rollback." },
+      { step: "Architecture & Discovery", desc: "Define domain models, system boundaries, security, and cloud topology." },
+      { step: "Core Platform Engineering", desc: "Build Next.js UI, Node.js / Python services, and database schemas." },
+      { step: "Integration & QA", desc: "Connect third-party APIs, payment/CRM workflows, and run automated tests." },
+      { step: "Production Rollout", desc: "Deploy to cloud infrastructure with monitoring, backups, and SLA support." },
     ],
-    industries: ["Industrial", "Healthcare", "Consumer IoT", "Energy"],
-    stack: ["ESP32", "STM32", "FreeRTOS", "Zephyr", "Arduino", "C/C++"],
+    industries: ["Travel & Tourism", "Real Estate", "Retail & Commerce", "Construction & Design", "Enterprise SaaS"],
+    stack: ["Next.js", "Node.js", "Python", "TypeScript", "PostgreSQL", "Docker"],
     faqs: [
       {
-        q: "What microcontrollers do you typically use for custom hardware projects?",
-        a: "We work primarily with ESP32 (for wireless-heavy, low-cost applications) and STM32 / ARM Cortex-M (for high-precision, safety-critical industrial controls). We also support Nordic Semiconductor nRF52/nRF53 series for ultra-low power Bluetooth LE designs."
+        q: "Why do you use Next.js, Node.js, and Python for enterprise software?",
+        a: "Next.js delivers fast, SEO-friendly server-rendered web interfaces, Node.js excels at high-concurrency APIs and real-time services, and Python powers data processing, automation, and AI model integration.",
       },
       {
-        q: "How do you ensure firmware reliability and prevent bricked devices?",
-        a: "We design firmware with hardware watchdog timers, build fail-safe OTA update pipelines using A/B redundant flash partition layouts, and enforce cryptographic signature verification to ensure only verified, uncorrupted firmware runs on the device."
+        q: "Can you build multi-company or multi-tenant SaaS platforms?",
+        a: "Yes. Our flagship products like DMC360deg are built on multi-tenant architectures supporting isolated company data, role-based permissions, and centralised administration.",
       },
       {
-        q: "Can you assist with the transition from prototype to bulk manufacturing?",
-        a: "Yes. We design schematics and PCB layouts in KiCad/EasyEDA with Design for Manufacturing (DFM) principles in mind, build custom test rigs for factory calibration, and prepare manufacturing files (Gerbers, BOM, Pick & Place) for assembly houses."
-      }
-    ]
+        q: "Do you handle ongoing maintenance and cloud hosting?",
+        a: "Yes. We provide full lifecycle support including cloud infrastructure setup, performance tuning, security patching, and feature evolution.",
+      },
+    ],
   },
   {
-    slug: "edge-ai-tinyml",
+    slug: "rapid-software-development",
     number: "02",
-    title: "Edge AI & TinyML Solutions",
-    tagline: "Intelligence on a chip",
+    title: "Rapid Software Development",
+    tagline: "From business concept to production MVP in weeks",
     description:
-      "Deploy machine learning models directly on microcontrollers and edge devices for real-time intelligence.",
+      "Accelerated software delivery combining proven Next.js, Node.js, and Python modules with agile sprint execution to launch MVPs and internal tools fast.",
+    image: "/images/hero-enterprise.jpg",
+    imageAlt: "Rapid software development architecture and accelerated product delivery",
     items: [
-      "TinyML Development",
-      "TensorFlow Lite for Microcontrollers",
-      "Edge AI Deployment",
-      "Predictive Analytics",
-      "Anomaly Detection",
-      "Smart Sensor Intelligence",
+      "Rapid MVP Engineering",
+      "Interactive 3D & Configurator Apps",
+      "Custom CRM & Operations Portals",
+      "API & Third-Party Integrations",
+      "Legacy System Modernisation",
+      "Dedicated Sprint Delivery Teams",
     ],
     overview:
-      "Real-time intelligence on the device — we train, quantise and deploy ML models that run on microcontrollers with kilobytes of RAM.",
+      "Our Rapid Software Development service helps businesses validate ideas, modernise workflows, and ship production software in weeks instead of quarters — without sacrificing code quality or security.",
     outcomes: [
-      "Sub-100ms inference on MCU-class hardware",
-      "Models quantised to int8 with minimal accuracy loss",
-      "Edge-resident anomaly and classification pipelines",
-      "Privacy-preserving on-device intelligence",
+      "Production-ready MVPs delivered in focused 2-to-6 week milestones",
+      "Reusable authentication, billing, CRM, and analytics foundations",
+      "Iterative weekly demos with direct stakeholder feedback",
+      "Clean, documented Next.js, Node.js, and Python codebases you own",
     ],
     process: [
-      { step: "Data collection from device", desc: "Sensor sampling, labelling and dataset versioning." },
-      { step: "Model design & training", desc: "Compact architectures tuned for the target MCU." },
-      { step: "Quantisation & conversion", desc: "TFLite Micro / CMSIS-NN pipelines and benchmarking." },
-      { step: "Field deployment", desc: "On-device evaluation, drift monitoring, model OTA." },
+      { step: "Scope & Blueprint", desc: "Prioritise high-impact features and lock a rapid delivery roadmap." },
+      { step: "Sprint Execution", desc: "Parallel frontend, backend, and database development with weekly builds." },
+      { step: "User Validation", desc: "Deploy staging environment for real-world testing and refinement." },
+      { step: "Launch & Scale", desc: "Go live cleanly and transition smoothly into continuous iteration." },
     ],
-    industries: ["Predictive Maintenance", "Healthcare Wearables", "Smart Agriculture", "Industrial Safety"],
-    stack: ["TensorFlow Lite Micro", "Edge Impulse", "CMSIS-NN", "Python", "C++"],
+    industries: ["Startups", "Real Estate", "Travel & Hospitality", "Retail", "B2B Services"],
+    stack: ["Next.js", "Node.js", "Python", "React", "PostgreSQL", "Tailwind CSS"],
     faqs: [
       {
-        q: "What microcontrollers can run your TinyML models?",
-        a: "We deploy models to resource-constrained Cortex-M0/M4/M7 cores, ESP32, and specialized neural accelerators. Our models are optimized to run in as little as 16KB of RAM and 64KB of Flash."
+        q: "How does Rapid Software Development maintain code quality at speed?",
+        a: "We accelerate delivery by building on battle-tested architectural patterns, automated type checking, and modular components rather than cutting corners on security or testing.",
       },
       {
-        q: "How do you optimize deep learning models for edge hardware?",
-        a: "We use quantization (converting weights from Float32 to Int8), neural network pruning to eliminate inactive connections, and compile using optimized kernels like CMSIS-NN to achieve sub-50ms inference times."
+        q: "What types of applications are best suited for rapid development?",
+        a: "Customer portals, B2B/B2C SaaS MVPs, custom CRMs, 3D visualisation tools, booking platforms, and internal operations dashboards.",
       },
       {
-        q: "How do you collect and prepare training datasets from hardware sensors?",
-        a: "We design custom data-logging firmware that streams raw high-frequency sensor readings (accelerometer, ECG, gas sensors) to our secure servers, where we clean, label, and build datasets using tools like Edge Impulse."
-      }
-    ]
+        q: "Can a rapid MVP scale into a full enterprise platform later?",
+        a: "Yes. Every rapid build uses production-grade Next.js, Node.js, and Python foundations designed to scale without requiring a rewrite.",
+      },
+    ],
   },
   {
-    slug: "aiot",
+    slug: "ai-model-development",
     number: "03",
-    title: "AIoT — AI of Things",
-    tagline: "Connected. Intelligent. Autonomous.",
+    title: "AI Model Development",
+    tagline: "Custom machine learning & edge intelligence",
     description:
-      "Build intelligent connected devices that combine IoT, AI, and cloud technologies into a single platform.",
+      "Python-powered AI model development, computer vision, predictive analytics, and TinyML deployment across cloud servers and embedded edge devices.",
+    image: "/images/product-virtual-material-studio.jpg",
+    imageAlt: "AI model development and computer vision analytics pipeline",
     items: [
-      "Smart Device Development",
-      "Remote Monitoring Systems",
-      "Predictive Maintenance",
-      "Industrial IoT Platforms",
-      "Smart Healthcare Devices",
-      "Energy Monitoring Systems",
+      "Custom ML Model Training (Python)",
+      "Predictive Maintenance & Forecasting",
+      "Anomaly Detection Systems",
+      "Computer Vision & Visualisation",
+      "Edge AI & TinyML Quantisation",
+      "AI API Integration with Node.js / Next.js",
     ],
     overview:
-      "AIoT joins connected hardware, edge intelligence and cloud orchestration. We architect the whole stack so devices learn, adapt and scale.",
+      "We build practical AI models tailored to your domain data — from Python cloud inference pipelines to ultra-compact TinyML models running directly on microcontrollers.",
     outcomes: [
-      "End-to-end device-to-cloud-to-dashboard pipelines",
-      "Predictive maintenance with measurable downtime reduction",
-      "Fleet-scale device provisioning and management",
-      "Actionable analytics for operations teams",
+      "Domain-trained models with measurable accuracy and low latency",
+      "Seamless integration into Next.js web apps and Node.js APIs",
+      "On-device int8 quantised inference for resource-constrained hardware",
+      "Automated data pipelines, evaluation, and model versioning",
     ],
     process: [
-      { step: "Architecture", desc: "Edge vs cloud split, messaging, security boundaries." },
-      { step: "Device + cloud build", desc: "Firmware, gateway, broker, APIs in parallel." },
-      { step: "Intelligence layer", desc: "On-device ML plus cloud analytics and alerts." },
-      { step: "Pilot & scale", desc: "Field pilot, observability, then fleet rollout." },
+      { step: "Data Audit & Preparation", desc: "Clean, label, and structure sensor, operational, or visual datasets." },
+      { step: "Model Training & Tuning", desc: "Train and benchmark architectures in Python for accuracy and speed." },
+      { step: "Optimisation & Packaging", desc: "Containerise for cloud APIs or quantise for edge microcontrollers." },
+      { step: "Production Deployment", desc: "Expose via REST/MQTT endpoints with drift and accuracy monitoring." },
     ],
-    industries: ["Manufacturing", "Healthcare", "Energy", "Smart Buildings"],
-    stack: ["MQTT", "AWS IoT", "ESP32", "Python", "Grafana", "PostgreSQL"],
+    industries: ["Manufacturing", "Agriculture", "Real Estate & Design", "Healthcare", "Smart Infrastructure"],
+    stack: ["Python", "PyTorch", "TensorFlow", "TFLite Micro", "FastAPI", "ONNX"],
     faqs: [
       {
-        q: "How do you handle connectivity dropouts or poor signal in the field?",
-        a: "We implement offline-first data queuing on the edge device using flash memory or EEPROM, and send data using the lightweight MQTT protocol with Quality of Service (QoS) guarantees to resume synchronization automatically when connected."
+        q: "Can you integrate custom Python AI models into our Next.js or Node.js application?",
+        a: "Yes. We package trained Python models behind high-throughput FastAPI microservices or ONNX runtimes so your Next.js and Node.js applications can consume predictions in real time.",
       },
       {
-        q: "What cloud protocols and brokers do you use for telemetry ingestion?",
-        a: "We use MQTT over TLS/DTLS with AWS IoT Core or HiveMQ as the primary broker. This integrates directly with serverless functions and databases (like TimescaleDB or PostgreSQL) to ingest and store metrics."
+        q: "Do you deploy AI models on IoT hardware as well as the cloud?",
+        a: "Yes. We develop both cloud-hosted ML pipelines and quantised Edge AI / TinyML models that run locally on ESP32 and STM32 microcontrollers.",
       },
       {
-        q: "How is device security managed across the fleet?",
-        a: "Security is built in at all layers: unique X.509 client certificates per device, encrypted storage for secure keys, secure boot on the hardware level, and TLS 1.3 encryption for all data in transit."
-      }
-    ]
+        q: "What if we don't have a large labelled dataset yet?",
+        a: "We help design data collection pipelines, sensor logging firmware, and synthetic augmentation strategies to build reliable training datasets.",
+      },
+    ],
   },
   {
-    slug: "product-development",
+    slug: "iot-development",
     number: "04",
-    title: "Product Development & Prototyping",
-    tagline: "Idea to working prototype",
-    description: "Transform ideas into working products — from concept and validation to MVP.",
+    title: "IoT Development",
+    tagline: "From prototype to connected fleet",
+    description:
+      "Full-stack IoT engineering covering custom hardware, PCB design, embedded firmware, LoRa/Wi-Fi/4G connectivity, cloud brokers, and web/mobile dashboards.",
+    image: "/images/iot-prototype.jpg",
+    imageAlt: "IoT development workbench with custom PCBs, ESP32, STM32, and wireless sensors",
     items: [
-      "Hardware Prototyping",
-      "PCB Design Support",
-      "Proof of Concept Development",
-      "MVP Development",
-      "Product Validation",
-      "Technical Consulting",
+      "IoT Concept & Architecture Design",
+      "Custom Hardware & PCB Layout",
+      "ESP32, STM32 & Arduino Firmware",
+      "LoRa, Wi-Fi, BLE, GSM & 4G Connectivity",
+      "MQTT & Cloud Telemetry Backends",
+      "Proof of Concept (PoC) to Manufacturing",
     ],
     overview:
-      "We turn napkin sketches into working prototypes — fast. Concept validation, PCB iteration and MVP firmware in weeks, not quarters.",
+      "We transform IoT concepts into working hardware and cloud platforms. Our engineering team handles schematic design, microcontroller firmware, wireless telemetry, and Next.js/Node.js monitoring dashboards under one roof.",
     outcomes: [
-      "Working demo hardware for investor & customer demos",
-      "Validated technical assumptions before full build",
-      "Bill-of-materials and manufacturability guidance",
-      "Clear product roadmap from PoC to production",
+      "Working IoT Proof of Concept (PoC) and functional hardware prototypes",
+      "Low-power, solar-ready, and offline-capable embedded firmware",
+      "Reliable wireless telemetry over LoRa, Wi-Fi, BLE, and 4G",
+      "End-to-end web and mobile dashboards with real-time alerts",
     ],
     process: [
-      { step: "Discovery", desc: "Problem framing, technical feasibility, BOM sketch." },
-      { step: "Rapid prototype", desc: "Breadboard, dev kits, first firmware spike." },
-      { step: "PCB & enclosure", desc: "Custom board design, mechanical fit, DfM review." },
-      { step: "MVP handoff", desc: "Documented, demoable hardware ready for pilots." },
+      { step: "Concept & Feasibility", desc: "Select sensors, MCUs, power budget, and wireless topology." },
+      { step: "Hardware & Firmware Build", desc: "Design schematics/PCBs and write robust C/C++ firmware." },
+      { step: "Cloud & Dashboard", desc: "Build MQTT ingestion, Node.js/Python APIs, and control dashboards." },
+      { step: "Validation & Scale", desc: "Field testing, calibration, enclosure prep, and production support." },
     ],
-    industries: ["Startups", "R&D Labs", "Innovation Teams", "Academia"],
-    stack: ["KiCad", "EasyEDA", "ESP32", "STM32", "Fusion 360"],
+    industries: ["Water Management", "Agriculture", "Industrial Automation", "Smart Homes", "Healthcare"],
+    stack: ["ESP32", "STM32", "Arduino", "LoRa", "MQTT", "Node.js", "Python"],
     faqs: [
       {
-        q: "How long does it take to build a functional Proof of Concept (PoC)?",
-        a: "A typical functional prototype takes 4 to 8 weeks. This includes schematic capture, initial PCB fabrication, basic 3D-printed enclosure assembly, and core firmware bring-up to validate key functions."
+        q: "Can you take an IoT idea from a rough concept to a working prototype?",
+        a: "Yes. Our IoT Prototype Development workflow takes your requirements through architecture, sensor selection, PCB design, firmware, and a live cloud dashboard.",
       },
       {
-        q: "Do you support mechanical design and enclosures?",
-        a: "Yes, we collaborate with mechanical designers to create 3D-printable or injection-moldable enclosure designs using Fusion 360, ensuring components fit perfectly and satisfy thermal constraints."
+        q: "How do your IoT devices handle poor or intermittent internet connectivity?",
+        a: "We design offline-capable firmware with local buffering, local displays/buzzers, and reliable MQTT QoS synchronisation once connectivity returns.",
       },
       {
-        q: "How do you help reduce the Bill of Materials (BOM) cost?",
-        a: "During the schematic design phase, we prioritize components with multiple source alternatives, choose highly integrated microcontrollers that eliminate external peripheral chips, and optimize passive component footprints to reduce assembly costs."
-      }
-    ]
+        q: "Do you build solar-powered IoT devices?",
+        a: "Yes. Both our JalTrack water monitoring unit and Solar Agriculture IoT nodes are engineered for low-power solar operation in outdoor environments.",
+      },
+    ],
   },
   {
-    slug: "cloud-backend",
+    slug: "smart-device-development",
     number: "05",
-    title: "Cloud & Backend Development",
-    tagline: "Scalable systems for connected products",
-    description: "Develop scalable backend systems for connected products and device fleets.",
+    title: "Smart Device Development",
+    tagline: "Home · Industry · Agriculture",
+    description:
+      "Purpose-built smart connected devices and automation systems engineered for residential smart homes, industrial facilities, and solar-powered agriculture.",
+    image: "/images/iot-solar-agriculture.jpg",
+    imageAlt: "Smart device development for home, industry, and solar-powered agriculture",
     items: [
-      "Django Development",
-      "REST API Development",
-      "MQTT Integration",
-      "Database Design",
-      "Device Management Platforms",
-      "Analytics Dashboards",
+      "Smart Home Automation & JalTrack",
+      "Industrial Condition & Energy Monitoring",
+      "Solar-Powered Agriculture IoT",
+      "Automated Pump & Irrigation Control",
+      "Home Assistant & MQTT Integration",
+      "Remote Multi-Site Device Dashboards",
     ],
     overview:
-      "Backends for connected hardware: telemetry ingestion at scale, device management, secure APIs and dashboards operations teams actually use.",
+      "We engineer practical, field-tested smart devices across three core sectors: Smart Home (water management, relays, Home Assistant), Industry (predictive maintenance, environmental & energy telemetry), and Agriculture (solar soil monitoring and automated irrigation).",
     outcomes: [
-      "Telemetry pipelines handling thousands of devices",
-      "Secure REST + MQTT APIs with role-based access",
-      "Time-series storage tuned for IoT workloads",
-      "Admin dashboards for fleet management",
+      "Smart Home: Automated water level monitoring, leak alerts, and pump protection",
+      "Industry: Real-time equipment telemetry, threshold alerts, and downtime reduction",
+      "Agriculture: Solar-powered soil moisture tracking and automated drip irrigation",
+      "Unified web and mobile control across all connected device fleets",
     ],
     process: [
-      { step: "Data model & API design", desc: "Entities, contracts, auth, versioning." },
-      { step: "Ingestion & storage", desc: "Brokers, queues, time-series DBs, retention." },
-      { step: "Services & dashboards", desc: "Business logic, alerts, admin UIs." },
-      { step: "Observability", desc: "Logging, metrics, alerting, runbooks." },
+      { step: "Domain Specification", desc: "Tailor enclosures, sensors, and power profiles for home, factory, or farm." },
+      { step: "Device & Relay Engineering", desc: "Integrate environmental sensors, relays, and local/cloud safety interlocks." },
+      { step: "Automation Rules & App", desc: "Configure threshold triggers, alerts, and remote control dashboards." },
+      { step: "Field Deployment", desc: "On-site calibration, solar/wireless range testing, and ongoing telemetry." },
     ],
-    industries: ["IoT Platforms", "SaaS", "Healthcare", "Logistics"],
-    stack: ["Django", "FastAPI", "PostgreSQL", "TimescaleDB", "MQTT", "Docker"],
+    industries: ["Smart Homes & Apartments", "Industrial Manufacturing", "Smart Agriculture", "Commercial Buildings"],
+    stack: ["ESP32", "LoRa", "Solar Power", "Home Assistant", "MQTT", "Next.js", "Python"],
     faqs: [
       {
-        q: "What database architectures do you use for high-frequency IoT data?",
-        a: "We utilize time-series databases like TimescaleDB (built on PostgreSQL) or InfluxDB to handle millions of telemetry messages daily. We design optimized indexes and data aggregation policies to keep dashboard query latency below 200ms."
+        q: "What smart home solutions do you offer?",
+        a: "We offer ready-to-deploy solutions like JalTrack for smart water level monitoring and pump automation, alongside custom Home Assistant and MQTT-compatible smart devices.",
       },
       {
-        q: "How do you handle device authentication and authorization in the backend?",
-        a: "Devices authenticate using Mutual TLS (mTLS) with client certificates, or using secure JWT tokens over HTTPS/WebSockets. Our API gateways enforce fine-grained access policies so devices can only access their designated resources."
+        q: "How do your agricultural smart devices work without grid power?",
+        a: "Our Solar Agriculture IoT devices use solar panels and battery management to power soil moisture sensors, weather stations, and remote pump/valve controllers.",
       },
       {
-        q: "Can the backend scale to support thousands of active devices?",
-        a: "Yes. We build stateless containerized services using Docker, deploy on Kubernetes or scalable cloud runtimes, and utilize message queues like Redis or RabbitMQ to buffer ingestion traffic and prevent system overload."
-      }
-    ]
-  },
-  {
-    slug: "mobile-web",
-    number: "06",
-    title: "Mobile & Web Applications",
-    tagline: "Control surfaces for smart devices",
-    description: "Create modern applications for monitoring and controlling smart devices.",
-    items: [
-      "Flutter App Development",
-      "Android Applications",
-      "IoT Dashboards",
-      "Real-Time Monitoring Platforms",
-      "Reporting & Analytics",
-    ],
-    overview:
-      "Cross-platform mobile apps and real-time web dashboards that pair, monitor and control your connected hardware.",
-    outcomes: [
-      "Cross-platform mobile apps from a single codebase",
-      "Real-time dashboards with live device telemetry",
-      "BLE / Wi-Fi pairing and provisioning flows",
-      "Custom analytics and reporting views",
-    ],
-    process: [
-      { step: "UX & flows", desc: "User journeys for pairing, monitoring, configuration." },
-      { step: "Build", desc: "Flutter / React frontends wired to live device data." },
-      { step: "Realtime layer", desc: "WebSocket / MQTT streams with offline-first state." },
-      { step: "Release", desc: "App store deployment, OTA web releases, analytics." },
-    ],
-    industries: ["Consumer IoT", "Healthcare", "Industrial Ops"],
-    stack: ["Flutter", "React", "TypeScript", "WebSocket", "MQTT"],
-    faqs: [
-      {
-        q: "How do users pair their smartphones with the IoT devices?",
-        a: "We implement secure Bluetooth Low Energy (BLE) pairing or local Wi-Fi provisioning (softAP). The app discovers the device, performs an encrypted handshake, sends the local Wi-Fi credentials, and registers the device in the user's account."
+        q: "Can industrial smart devices integrate with existing SCADA or ERP systems?",
+        a: "Yes. We support standard industrial protocols including Modbus and MQTT, plus REST/WebSocket APIs built in Node.js and Python.",
       },
-      {
-        q: "Why do you use Flutter for IoT mobile app development?",
-        a: "Flutter allows us to build native iOS and Android apps from a single codebase, drastically reducing development cost and ensuring identical BLE communication behavior and UI rendering across platforms."
-      },
-      {
-        q: "Do the mobile apps support offline operations when internet is unavailable?",
-        a: "Yes, we design mobile apps with local SQLite databases. Telemetry is saved locally, and control actions are queued and synchronized with the cloud backend once the phone reconnects to the internet."
-      }
-    ]
-  },
-  {
-    slug: "industrial-automation",
-    number: "07",
-    title: "Industrial Automation",
-    tagline: "Operational intelligence",
-    description: "Improve operational efficiency through intelligent automation.",
-    items: [
-      "Machine Monitoring",
-      "Predictive Maintenance",
-      "Motor Health Analysis",
-      "Production Analytics",
-      "Condition Monitoring",
-      "Asset Tracking",
     ],
-    overview:
-      "Automation that turns machines into data and data into uptime — predictive maintenance, condition monitoring and production analytics.",
-    outcomes: [
-      "Reduced unplanned downtime",
-      "Live OEE and production KPIs",
-      "Early warnings for motor and bearing failure",
-      "Asset traceability across the plant",
-    ],
-    process: [
-      { step: "Site assessment", desc: "Machines, signals, network constraints." },
-      { step: "Retrofit hardware", desc: "Edge gateways, vibration / current sensors." },
-      { step: "Analytics & alerts", desc: "Models for anomaly and degradation." },
-      { step: "Integrate", desc: "MES / SCADA / ERP integrations and rollout." },
-    ],
-    industries: ["Manufacturing", "Process Industries", "Heavy Equipment", "Utilities"],
-    stack: ["Modbus", "OPC-UA", "MQTT", "Edge AI", "Grafana"],
-    faqs: [
-      {
-        q: "Can you integrate with existing factory systems like SCADA or PLCs?",
-        a: "Yes, we support standard industrial protocols including Modbus RTU/TCP, OPC-UA, and Ethernet/IP. We build custom edge gateways that bridge legacy factory machinery to modern MQTT dashboards."
-      },
-      {
-        q: "How does your predictive maintenance system estimate machine health?",
-        a: "We retrofit vibration sensors and current transformers to critical assets (motors, pumps, gearboxes), run high-frequency FFT (Fast Fourier Transform) analysis on-device, and use anomaly classifiers to detect mechanical wear days before failure."
-      },
-      {
-        q: "What certifications do your industrial edge gateways support?",
-        a: "We design layouts to meet electrical noise standards (EN 61000 series), support optoisolated inputs/outputs to prevent ground loops, and package components in dustproof IP65 or IP67 enclosures for harsh factory floors."
-      }
-    ]
-  },
-  {
-    slug: "healthcare",
-    number: "08",
-    title: "Healthcare Technology",
-    tagline: "Care, monitored intelligently",
-    description: "Develop innovative healthcare monitoring and automation products.",
-    items: [
-      "Smart IV Monitoring Systems",
-      "Patient Monitoring Devices",
-      "Healthcare IoT Solutions",
-      "Medical Device Prototyping",
-      "Remote Health Monitoring",
-    ],
-    overview:
-      "Connected medical and wellness devices — from smart IV monitors to remote patient monitoring — engineered for reliability and privacy.",
-    outcomes: [
-      "Reliable monitoring with clinical-grade signal quality",
-      "Remote patient monitoring with caregiver dashboards",
-      "Devices designed with regulatory pathways in mind",
-      "Secure, HIPAA-aware data handling",
-    ],
-    process: [
-      { step: "Clinical requirements", desc: "Stakeholder interviews, workflow mapping." },
-      { step: "Device prototype", desc: "Sensing, firmware, enclosure, safety review." },
-      { step: "Connectivity & cloud", desc: "BLE / Wi-Fi, secure cloud, dashboards." },
-      { step: "Pilot & iterate", desc: "Clinical pilots, feedback, hardening." },
-    ],
-    industries: ["Hospitals", "Home Care", "MedTech Startups", "Wellness"],
-    stack: ["ESP32", "STM32", "BLE", "FHIR", "TLS / DTLS"],
-    faqs: [
-      {
-        q: "How do you ensure patient data privacy and HIPAA compliance?",
-        a: "All health telemetry is encrypted at rest (AES-256) and in transit (TLS 1.3). We separate patient identity data from telemetry data in our databases, use end-to-end encryption for remote monitoring, and build on HIPAA-compliant cloud infra."
-      },
-      {
-        q: "Do you support ISO 13485 and IEC 62304 standards for medical devices?",
-        a: "We write firmware and design hardware following strict documentation practices, including risk analysis (ISO 14971), structured code reviews, trace matrices, and static analysis tools aligned with medical software lifecycle standards."
-      },
-      {
-        q: "How do you achieve reliable, low-noise signal acquisition for ECG or PPG?",
-        a: "We design custom analog front-ends with high common-mode rejection ratio (CMRR) instrumentation amplifiers, add hardware active filtering, and implement software-level DSP (digital signal processing) filters to isolate physiological signals from mains noise."
-      }
-    ]
   },
 ];

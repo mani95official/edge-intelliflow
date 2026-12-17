@@ -90,8 +90,16 @@ function ServiceDetail() {
               <p className="mt-4 font-display italic text-muted-foreground md:text-xl">{s.tagline}</p>
               <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">{s.overview}</p>
             </div>
-            <aside className="md:col-span-4">
-              <div className="border border-border p-6">
+            <aside className="md:col-span-4 space-y-6">
+              <div className="overflow-hidden rounded-2xl border border-border/80 bg-secondary shadow-md">
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  className="aspect-[16/10] w-full object-cover"
+                  loading="eager"
+                />
+              </div>
+              <div className="rounded-2xl border border-border/80 p-6 shadow-sm">
                 <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">Tech stack</div>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {s.stack.map((t) => (
@@ -114,9 +122,9 @@ function ServiceDetail() {
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
           <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">§ Capabilities</div>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">What's included</h2>
-          <ul className="mt-10 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {s.items.map((item) => (
-              <li key={item} className="flex items-start gap-3 bg-background p-6">
+              <li key={item} className="flex items-start gap-3 rounded-xl border border-border/80 bg-background p-5 shadow-sm">
                 <Check className="mt-0.5 size-4 shrink-0 text-brand" />
                 <span className="text-sm">{item}</span>
               </li>
@@ -148,9 +156,9 @@ function ServiceDetail() {
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
           <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">§ Process</div>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">How we work</h2>
-          <ol className="mt-12 grid gap-px overflow-hidden border border-border bg-border md:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {s.process.map((p, i) => (
-              <li key={p.step} className="bg-background p-6">
+              <li key={p.step} className="rounded-2xl border border-border/80 bg-background p-6 shadow-sm">
                 <div className="font-mono text-sm text-brand">0{i + 1}</div>
                 <h3 className="mt-3 text-lg font-semibold">{p.step}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>

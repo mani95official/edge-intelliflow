@@ -1,24 +1,33 @@
 # EdgeintelliTech
 
-> Embedded systems, Edge AI, and AIoT product development for industrial and healthcare innovators — from concept to scaled deployment.
-
-EdgeintelliTech engineers the full stack of connected intelligent products: firmware on ESP32/STM32, on-device ML with TinyML, cloud backends, and mobile/web control surfaces.
+> Enterprise Software Services, Rapid Software Development, AI Model Development, and Smart IoT Solutions built with Next.js, Node.js, Python, and connected hardware for Home, Industry, and Agriculture.
 
 ## Pages
 
-- [Home](/): Overview of EdgeintelliTech's embedded + AI capabilities.
-- [Services](/services): Eight service domains across embedded, Edge AI, AIoT, cloud, mobile, automation and healthcare.
-- [Training](/training): Project-based workshops on ESP32, TinyML, Edge AI and AIoT.
-- [About](/about): Mission, principles and how EdgeintelliTech operates.
-- [Contact](/contact): Start a project or request a workshop.
+- [Home](/): Overview of EdgeintelliTech's technologies, services, and software/IoT products.
+- [Services](/services): Software Services, Rapid Software Development, AI Model Development, IoT Development, and Smart Device Development.
+- [Products](/products): Enterprise Software Products and IoT Connected Solutions.
+- [About](/about): Company mission, principles, and unified engineering approach.
+- [Blog](/blog): Technical articles and architecture guides.
+- [Contact](/contact): Request a consultation, product demo, or custom engineering proposal.
 
 ## Services
 
-- [Embedded Systems Development](/services/embedded-systems): ESP32, STM32, firmware and sensor integration.
-- [Edge AI & TinyML](/services/edge-ai-tinyml): ML models deployed directly on microcontrollers.
-- [AIoT — AI of Things](/services/aiot): Connected, intelligent device platforms.
-- [Product Development & Prototyping](/services/product-development): Concept to working MVP hardware.
-- [Cloud & Backend Development](/services/cloud-backend): Scalable backends for connected device fleets.
-- [Mobile & Web Applications](/services/mobile-web): Apps and dashboards for smart devices.
-- [Industrial Automation](/services/industrial-automation): Predictive maintenance and condition monitoring.
-- [Healthcare Technology](/services/healthcare): Connected medical and remote monitoring devices.
+- [Software Services](/services/software-services): Enterprise Next.js, Node.js, and Python web platforms and APIs.
+- [Rapid Software Development](/services/rapid-software-development): Accelerated MVP and custom software delivery.
+- [AI Model Development](/services/ai-model-development): Custom ML models, computer vision, and Edge AI / TinyML.
+- [IoT Development](/services/iot-development): Custom hardware, PCB design, firmware, LoRa/MQTT, and cloud dashboards.
+- [Smart Device Development](/services/smart-device-development): Connected devices for Smart Home, Industry, and Agriculture.
+
+## Products — Software
+
+- [DMC360deg Software](/products/dmc360deg): Multi-Company Management Software & Travel ERP.
+- [Real Estate 3D Plot & CRM](/products/real-estate-3d-plot-crm): Interactive 3D Property Visualisation & Sales CRM.
+- [Virtual Material Studio](/products/virtual-material-studio): 3D Home Design & Material Visualisation Platform.
+- [POS – Multi-Store Management System](/products/pos-multi-store): Multi-store retail POS, inventory, billing, and business management platform.
+
+## Products — IoT & Smart Connected Solutions
+
+- [JalTrack – Smart Water Level Management](/products/jaltrack-smart-water): Solar-powered wireless water tank monitoring and pump automation.
+- [Solar Agriculture IoT Management](/products/solar-agriculture-iot): Solar-powered smart farming, soil monitoring, and automated irrigation.
+- [IoT Prototype Development & Custom Solutions](/products/iot-prototype-development): Custom hardware, embedded systems, and AIoT PoC engineering.

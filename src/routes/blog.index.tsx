@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Cpu, Brain, Activity, Settings, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { blogArticles as articles } from "@/lib/blog-data";
 
@@ -8,15 +8,25 @@ const SITE_URL = "https://edgeintellitech.com";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Edge AI & AIoT Strategy Blog — EdgeintelliTech" },
-      { name: "description", content: "High-intent engineering insights on Edge AI, TinyML, industrial predictive maintenance, and medical IoT architectures." },
-      { property: "og:title", content: "Edge AI & AIoT Strategy Blog — EdgeintelliTech" },
-      { property: "og:description", content: "Actionable strategy and technical guides for product directors and engineering leads." },
+      { title: "Engineering Blog & Insights — EdgeintelliTech" },
+      {
+        name: "description",
+        content:
+          "Engineering insights on Next.js, Node.js, Python, AI Model Development, Edge AI, and Smart IoT architectures.",
+      },
+      { property: "og:title", content: "Engineering Blog & Insights — EdgeintelliTech" },
+      {
+        property: "og:description",
+        content: "Actionable strategy and technical guides for product directors and engineering leads.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL + "/blog" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Edge AI & AIoT Strategy Blog — EdgeintelliTech" },
-      { name: "twitter:description", content: "Engineering insights on Edge AI and industrial IoT architectures." },
+      { name: "twitter:title", content: "Engineering Blog & Insights — EdgeintelliTech" },
+      {
+        name: "twitter:description",
+        content: "Engineering insights on Edge AI, software platforms, and industrial IoT architectures.",
+      },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/blog" }],
   }),
@@ -28,117 +38,107 @@ const categories = ["All", "Edge AI", "AIoT", "Healthcare", "Industrial"];
 function BlogIndexPage() {
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const filteredArticles = activeCategory === "All"
-    ? articles
-    : articles.filter(a => a.category === activeCategory);
+  const filteredArticles =
+    activeCategory === "All" ? articles : articles.filter((a) => a.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Blog Hero Banner */}
-      <section className="border-b border-border bg-gradient-to-b from-secondary/30 to-background py-20">
+    <div className="bg-background text-foreground">
+      {/* Centered Hero */}
+      <section className="pt-12 pb-8 md:pt-16">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-            <span className="text-brand">§</span> Strategy & Insights
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-card px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-brand shadow-sm">
+              § Strategy &amp; Insights
+            </span>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
+              Engineering <span className="text-brand">Insights</span> &amp; Guides.
+            </h1>
+            <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
+              Architectural blueprints, technical breakdowns, and practical insights for teams building scalable software, AI, and connected IoT systems.
+            </p>
           </div>
-          <h1 className="mt-6 max-w-3xl text-5xl font-semibold leading-[0.95] tracking-tight md:text-7xl">
-            Edge AI & <span className="text-brand">AIoT Strategy.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Actionable technology blueprints, architectural insights, and ROI calculations for product leads and engineering directors building connected intelligent systems.
-          </p>
-        </div>
-      </section>
 
-      {/* Category Tabs */}
-      <section className="border-b border-border bg-secondary/10 py-4">
-        <div className="mx-auto max-w-7xl px-5 md:px-8 flex flex-wrap gap-2">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 text-xs font-mono uppercase tracking-widest border transition-all ${activeCategory === cat
-                ? "bg-foreground border-foreground text-background"
-                : "bg-background border-border text-muted-foreground hover:text-foreground hover:border-foreground"
+          {/* Pill Category Filter */}
+          <div className="mt-10 flex flex-wrap justify-center gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`rounded-full px-5 py-2 text-xs font-medium cursor-pointer ${
+                  activeCategory === cat
+                    ? "bg-foreground text-background shadow-sm"
+                    : "bg-card text-muted-foreground shadow-sm hover:text-foreground"
                 }`}
-            >
-              {cat}
-            </button>
-          ))}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Blog Post List */}
-      <section className="py-16 md:py-24">
+      {/* Bento Articles Grid */}
+      <section className="py-10 md:py-14">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredArticles.map((art) => {
               const Icon = art.icon;
               return (
-                <article
+                <Link
                   key={art.slug}
-                  className="group relative flex flex-col justify-between border border-border bg-background p-8 transition-all hover:border-brand shadow-sm hover:shadow-md"
+                  to="/blog/$slug"
+                  params={{ slug: art.slug }}
+                  className="flex flex-col justify-between rounded-3xl bg-card p-7 shadow-sm hover:shadow-md"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs font-mono text-muted-foreground uppercase tracking-widest">
-                      <span>{art.category}</span>
-                      <div className="flex items-center gap-2">
-                        <span>{art.date}</span>
-                        <span>•</span>
-                        <span>{art.readTime}</span>
-                      </div>
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
+                      <span className="rounded-full bg-brand-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand">
+                        {art.category}
+                      </span>
+                      <span>{art.readTime}</span>
                     </div>
 
-                    <h2 className="text-2xl font-semibold tracking-tight group-hover:text-brand transition-colors leading-snug">
-                      <Link to="/blog/$slug" params={{ slug: art.slug }}>
-                        {art.title}
-                      </Link>
+                    <h2 className="mt-5 text-xl font-semibold leading-snug tracking-tight text-foreground">
+                      {art.title}
                     </h2>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {art.summary}
-                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{art.summary}</p>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-border flex items-center justify-between">
+                  <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-5">
                     <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
                       <Icon className="size-4 text-brand" />
-                      <span>Authorized Insights</span>
+                      <span>{art.date}</span>
                     </div>
-                    <Link
-                      to="/blog/$slug"
-                      params={{ slug: art.slug }}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-brand"
-                    >
-                      Read Article <ArrowRight className="size-3 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-background px-3.5 py-1.5 text-xs font-medium text-foreground">
+                      Read <ArrowUpRight className="size-3.5 text-brand" />
+                    </span>
                   </div>
-                </article>
+                </Link>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Call to Action Banner (Conversion Focused) */}
-      <section className="bg-foreground text-background">
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28 grid gap-8 md:grid-cols-12 items-center">
-          <div className="md:col-span-8 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-widest text-brand">
-              Partner with EdgeintelliTech
+      {/* Rounded Dark CTA */}
+      <section className="pt-6 pb-16">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-foreground p-8 text-background md:flex-row md:items-center md:p-14">
+            <div>
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-5xl">
+                Have a software, AI, or IoT project in mind?
+              </h2>
+              <p className="mt-3 max-w-xl text-sm text-background/70 md:text-base">
+                Speak with our engineering team to turn your architecture into a production-ready product.
+              </p>
             </div>
-            <h2 className="text-3xl font-semibold tracking-tight md:text-5xl max-w-2xl leading-none">
-              Need on-device intelligence for your hardware?
-            </h2>
-            <p className="max-w-xl text-sm text-background/80 leading-relaxed">
-              We help manufacturing firms, medical startups, and product leads build, compile, and deploy lightweight algorithms to optimize product performance and reduce cloud margins.
-            </p>
-          </div>
-          <div className="md:col-span-4 flex justify-start md:justify-end">
             <Link
               to="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-brand text-white font-semibold text-sm px-6 py-4 transition-transform hover:scale-[1.03]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-card px-7 py-4 text-sm font-medium text-foreground hover:bg-brand hover:text-white"
             >
-              Consult an AIoT Engineer →
+              Get started <ArrowUpRight className="size-4" />
             </Link>
           </div>
         </div>

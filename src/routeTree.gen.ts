@@ -13,6 +13,7 @@ import { Route as TrainingRouteImport } from './routes/training'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as LandingRouteImport } from './routes/landing'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -21,6 +22,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TrainingIndexRouteImport } from './routes/training.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as TrainingSlugRouteImport } from './routes/training.$slug'
 import { Route as ServicesProductDevelopmentRouteImport } from './routes/services.product-development'
@@ -32,6 +34,7 @@ import { Route as ServicesEdgeAiTinymlRouteImport } from './routes/services.edge
 import { Route as ServicesCloudBackendRouteImport } from './routes/services.cloud-backend'
 import { Route as ServicesAiotRouteImport } from './routes/services.aiot'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const TrainingRoute = TrainingRouteImport.update({
@@ -52,6 +55,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -93,6 +101,11 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ServicesRoute,
+} as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsRoute,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
@@ -151,6 +164,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ServicesRoute,
 } as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProductsRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -164,11 +182,13 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/landing': typeof LandingRoute
   '/privacy': typeof PrivacyRoute
+  '/products': typeof ProductsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/aiot': typeof ServicesAiotRoute
   '/services/cloud-backend': typeof ServicesCloudBackendRoute
@@ -180,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/services/product-development': typeof ServicesProductDevelopmentRoute
   '/training/$slug': typeof TrainingSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/products/': typeof ProductsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/training/': typeof TrainingIndexRoute
 }
@@ -192,6 +213,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/aiot': typeof ServicesAiotRoute
   '/services/cloud-backend': typeof ServicesCloudBackendRoute
@@ -203,6 +225,7 @@ export interface FileRoutesByTo {
   '/services/product-development': typeof ServicesProductDevelopmentRoute
   '/training/$slug': typeof TrainingSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/products': typeof ProductsIndexRoute
   '/services': typeof ServicesIndexRoute
   '/training': typeof TrainingIndexRoute
 }
@@ -214,11 +237,13 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/landing': typeof LandingRoute
   '/privacy': typeof PrivacyRoute
+  '/products': typeof ProductsRouteWithChildren
   '/services': typeof ServicesRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/services/aiot': typeof ServicesAiotRoute
   '/services/cloud-backend': typeof ServicesCloudBackendRoute
@@ -230,6 +255,7 @@ export interface FileRoutesById {
   '/services/product-development': typeof ServicesProductDevelopmentRoute
   '/training/$slug': typeof TrainingSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/products/': typeof ProductsIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/training/': typeof TrainingIndexRoute
 }
@@ -242,11 +268,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/landing'
     | '/privacy'
+    | '/products'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
     | '/training'
     | '/blog/$slug'
+    | '/products/$slug'
     | '/services/$slug'
     | '/services/aiot'
     | '/services/cloud-backend'
@@ -258,6 +286,7 @@ export interface FileRouteTypes {
     | '/services/product-development'
     | '/training/$slug'
     | '/blog/'
+    | '/products/'
     | '/services/'
     | '/training/'
   fileRoutesByTo: FileRoutesByTo
@@ -270,6 +299,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/blog/$slug'
+    | '/products/$slug'
     | '/services/$slug'
     | '/services/aiot'
     | '/services/cloud-backend'
@@ -281,6 +311,7 @@ export interface FileRouteTypes {
     | '/services/product-development'
     | '/training/$slug'
     | '/blog'
+    | '/products'
     | '/services'
     | '/training'
   id:
@@ -291,11 +322,13 @@ export interface FileRouteTypes {
     | '/contact'
     | '/landing'
     | '/privacy'
+    | '/products'
     | '/services'
     | '/sitemap.xml'
     | '/terms'
     | '/training'
     | '/blog/$slug'
+    | '/products/$slug'
     | '/services/$slug'
     | '/services/aiot'
     | '/services/cloud-backend'
@@ -307,6 +340,7 @@ export interface FileRouteTypes {
     | '/services/product-development'
     | '/training/$slug'
     | '/blog/'
+    | '/products/'
     | '/services/'
     | '/training/'
   fileRoutesById: FileRoutesById
@@ -318,6 +352,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   LandingRoute: typeof LandingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProductsRoute: typeof ProductsRouteWithChildren
   ServicesRoute: typeof ServicesRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
@@ -352,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -409,6 +451,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/'
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof ServicesRoute
+    }
+    '/products/': {
+      id: '/products/'
+      path: '/'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
     }
     '/blog/': {
       id: '/blog/'
@@ -487,6 +536,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof ProductsRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -508,6 +564,20 @@ const BlogRouteChildren: BlogRouteChildren = {
 }
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
+interface ProductsRouteChildren {
+  ProductsSlugRoute: typeof ProductsSlugRoute
+  ProductsIndexRoute: typeof ProductsIndexRoute
+}
+
+const ProductsRouteChildren: ProductsRouteChildren = {
+  ProductsSlugRoute: ProductsSlugRoute,
+  ProductsIndexRoute: ProductsIndexRoute,
+}
+
+const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
+  ProductsRouteChildren,
+)
 
 interface ServicesRouteChildren {
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -560,6 +630,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   LandingRoute: LandingRoute,
   PrivacyRoute: PrivacyRoute,
+  ProductsRoute: ProductsRouteWithChildren,
   ServicesRoute: ServicesRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,

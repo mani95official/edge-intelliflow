@@ -71,89 +71,84 @@ function BlogPostComponent() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Blog Post Navigation Breadcrumb */}
-      <div className="border-b border-border bg-secondary/30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+      {/* Main Blog Post Content Area */}
+      <article className="mx-auto max-w-4xl px-5 py-10 md:py-16 md:px-8">
+        <div className="mb-8 flex items-center justify-between">
           <Link
             to="/blog"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-xs font-medium text-foreground shadow-sm hover:bg-foreground hover:text-background"
           >
-            <ArrowLeft className="size-4 text-brand" />
-            Back to strategy blog
+            <ArrowLeft className="size-3.5" />
+            Back to blog
           </Link>
-          <div className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-            {article.category} / Strategy
-          </div>
-        </div>
-      </div>
-
-      {/* Main Blog Post Content Area */}
-      <article className="mx-auto max-w-4xl px-5 py-12 md:py-20 md:px-8">
-
-        {/* Post Metadata Headers */}
-        <header className="space-y-6">
-          <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground font-mono">
-            <span className="bg-brand/10 text-brand px-2.5 py-1 rounded text-xs font-semibold uppercase tracking-wider">
-              {article.category}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <Calendar className="size-4" />
-              <span>{article.date}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Clock className="size-4" />
-              <span>{article.readTime}</span>
-            </div>
-          </div>
-
-          <h1 className="text-3xl font-semibold leading-[1.05] tracking-tight md:text-5xl text-foreground">
-            {article.title}
-          </h1>
-
-          <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed border-l-2 border-brand/60 pl-4 py-1">
-            {article.subtitle}
-          </p>
-
-          <div className="flex items-center gap-2 pt-2 border-b border-border pb-6">
-            <div className="size-8 rounded-full bg-brand/20 flex items-center justify-center font-mono text-xs font-semibold text-brand">
-              AI
-            </div>
-            <div className="text-xs">
-              <div className="font-semibold text-foreground">{article.author}</div>
-              <div className="text-muted-foreground">Engineering Intelligence Advisory</div>
-            </div>
-          </div>
-        </header>
-
-        {/* Dynamic content paragraphs */}
-        <div className="mt-8 space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed font-light">
-          {article.content.map((p, idx) => (
-            <p key={idx} dangerouslySetInnerHTML={{ __html: p }} />
-          ))}
+          <span className="rounded-full bg-card px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-muted-foreground shadow-sm">
+            {article.category}
+          </span>
         </div>
 
-        {/* Divider */}
-        <div className="my-16 border-t border-border" />
+        <div className="rounded-3xl bg-card p-7 shadow-sm md:p-12">
+          {/* Post Metadata Headers */}
+          <header className="space-y-5">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-mono">
+              <span className="rounded-full bg-brand-soft px-3 py-1 font-semibold uppercase tracking-wider text-brand">
+                {article.category}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <Calendar className="size-3.5" />
+                <span>{article.date}</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Clock className="size-3.5" />
+                <span>{article.readTime}</span>
+              </div>
+            </div>
+
+            <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-5xl text-foreground">
+              {article.title}
+            </h1>
+
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed border-l-2 border-brand pl-4 py-1">
+              {article.subtitle}
+            </p>
+
+            <div className="flex items-center gap-3 pt-2 border-b border-border pb-6">
+              <div className="size-9 rounded-full bg-brand-soft flex items-center justify-center font-mono text-xs font-semibold text-brand">
+                ET
+              </div>
+              <div className="text-xs">
+                <div className="font-semibold text-foreground">{article.author}</div>
+                <div className="text-muted-foreground">EdgeintelliTech Engineering</div>
+              </div>
+            </div>
+          </header>
+
+          {/* Dynamic content paragraphs */}
+          <div className="mt-8 space-y-6 text-base text-muted-foreground leading-relaxed">
+            {article.content.map((p, idx) => (
+              <p key={idx} dangerouslySetInnerHTML={{ __html: p }} />
+            ))}
+          </div>
+        </div>
 
         {/* High-Intent Conversion CTA Card */}
-        <section className="rounded-xl border border-brand/30 bg-foreground text-background p-8 md:p-10 space-y-6 shadow-lg">
+        <section className="mt-10 rounded-[28px] bg-foreground text-background p-8 md:p-10 space-y-5 shadow-sm">
           <div className="flex items-center gap-2 text-brand font-mono text-xs uppercase tracking-widest">
             <ShieldCheck className="size-5" />
-            <span>EdgeintelliTech Engineering Engagement</span>
+            <span>EdgeintelliTech Engineering</span>
           </div>
 
           <h2 className="text-2xl font-semibold tracking-tight md:text-3xl leading-tight text-white">
             {article.ctaTitle}
           </h2>
 
-          <p className="text-sm md:text-base text-background/80 leading-relaxed font-light">
+          <p className="text-sm md:text-base text-background/80 leading-relaxed">
             {article.ctaText}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-2">
             <Link
               to={article.ctaLink}
-              className="inline-flex items-center justify-center gap-2 bg-brand text-white font-semibold text-sm px-6 py-4 transition-transform hover:scale-[1.02]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-card text-foreground font-medium text-sm px-6 py-3.5 hover:bg-brand hover:text-white"
             >
               {article.ctaButtonText}
               <ArrowUpRight className="size-4" />
