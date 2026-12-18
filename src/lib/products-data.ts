@@ -7,6 +7,21 @@ export type FeatureHighlight = {
   imageAlt: string;
 };
 
+export type ProductComparisonRow = {
+  feature: string;
+  ours: string;
+  competitor: string;
+};
+
+export type ProductComparison = {
+  badge: string;
+  title: string;
+  subtitle: string;
+  competitorName: string;
+  competitorUrl: string;
+  rows: ProductComparisonRow[];
+};
+
 export type Product = {
   slug: string;
   number: string;
@@ -16,12 +31,16 @@ export type Product = {
   shortTitle: string;
   tagline: string;
   subtitle: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
   image: string;
   imageAlt: string;
   overview: string;
   extendedOverview: string;
   featureGallery: FeatureHighlight[];
   features: { title: string; description: string }[];
+  comparison?: ProductComparison;
   applications?: string[];
   businessValue: string;
   industries: string[];
@@ -38,6 +57,11 @@ export const products: Product[] = [
     shortTitle: "DMC360deg",
     tagline: "360° Business Control for Travel Companies",
     subtitle: "Multi-Company Management Software & Travel ERP",
+    seoTitle: "DMC360deg Software — Best Self-Hosted Alternative to Sembark | EdgeintelliTech",
+    seoDescription:
+      "Compare DMC360deg vs Sembark. A one-time purchase, self-hosted alternative to Sembark with lifetime access, multi-company travel ERP, inbuilt HR & accounting, and full data migration.",
+    seoKeywords:
+      "DMC360 vs Sembark, alternative for Sembark, Sembark alternative, alternative for DMC360, DMC360deg Software, self-hosted travel CRM, one-time purchase DMC software, migrate data to DMC360, B2B travel ERP",
     image: "/images/product-dmc360.jpg",
     imageAlt: "DMC360deg multi-company travel and destination management ERP software dashboard",
     overview:
@@ -113,7 +137,67 @@ export const products: Product[] = [
         description:
           "Generate real-time business, financial, employee, sales, and operational performance reports.",
       },
+      {
+        title: "Migrate All Your Existing Data to DMC360",
+        description:
+          "Zero-hassle guided migration of your existing leads, customer profiles, supplier contracts, itineraries, quotations, invoices, and B2B agent records from spreadsheets or legacy SaaS CRMs into DMC360deg.",
+      },
     ],
+    comparison: {
+      badge: "DMC360deg vs Sembark",
+      title: "Looking for a Self-Hosted Alternative to Sembark?",
+      subtitle:
+        "Switch from recurring monthly SaaS fees to full ownership. Compare DMC360deg with Sembark across licensing, data privacy, multi-company control, and total cost of ownership.",
+      competitorName: "Sembark",
+      competitorUrl: "https://sembark.com/",
+      rows: [
+        {
+          feature: "Pricing & Billing Model",
+          ours: "One-Time Purchase · Lifetime Access (No Monthly SaaS)",
+          competitor: "Monthly SaaS Subscription + Initial Setup Fee",
+        },
+        {
+          feature: "Hosting & Infrastructure",
+          ours: "Self-Hosted (Your Environment or Managed Annual cPanel/VPS)",
+          competitor: "Vendor-Controlled Cloud Hosting",
+        },
+        {
+          feature: "Data Security & Privacy",
+          ours: "100% Isolated Database — Full Data Ownership",
+          competitor: "Shared Multi-Tenant SaaS Cloud",
+        },
+        {
+          feature: "Multi-Company & Branch Support",
+          ours: "Native Multi-Company, Branch & Role Management",
+          competitor: "Agency / Organization Workspace Tiers",
+        },
+        {
+          feature: "B2B Outbound & B2C CRM",
+          ours: "Dedicated B2B Agent Network + B2C Direct Portal",
+          competitor: "Travel CRM, Lead Routing & Itinerary Builder",
+        },
+        {
+          feature: "Inbuilt HR, Attendance & Payroll",
+          ours: "Included Natively (Attendance, Leave, Payroll)",
+          competitor: "Requires Separate HR / Payroll Tool",
+        },
+        {
+          feature: "Full Accounts & Finance",
+          ours: "Inbuilt Invoices, Payables, Ledgers & Financial Reports",
+          competitor: "Supplier Ledgers & Proforma Invoicing",
+        },
+        {
+          feature: "Existing Data Migration",
+          ours: "Full Guided Data Migration to DMC360deg Included",
+          competitor: "Standard Onboarding & CSV Import",
+        },
+        {
+          feature: "New Feature Updates (AMC)",
+          ours: "Optional Minimal Fixed-Cost Annual AMC",
+          competitor: "Tied to Ongoing Monthly Subscription",
+        },
+      ],
+    },
     businessValue:
       "Provides a complete business management ecosystem for DMCs, reducing manual operations, improving coordination, and offering real-time visibility across multiple companies and branches.",
     industries: ["Destination Management Companies (DMCs)", "Travel Agencies", "Tour Operators", "Hospitality Groups"],
@@ -130,6 +214,14 @@ export const products: Product[] = [
         q: "Are accounting and HR integrated into the same platform?",
         a: "Yes. Invoices, supplier payables, outstanding balances, attendance, leave, and payroll are natively integrated with booking operations so financial and team data stays synchronised.",
       },
+      {
+        q: "How does DMC360deg compare as an alternative to Sembark?",
+        a: "Unlike Sembark's monthly SaaS subscription model, DMC360deg is a one-time purchase with lifetime access and self-hosted deployment — giving you 100% data privacy, native multi-company management, inbuilt HR & payroll, and optional minimal fixed-cost AMC for new features.",
+      },
+      {
+        q: "Can we migrate all our existing data from Sembark or spreadsheets to DMC360deg?",
+        a: "Yes. Our onboarding team handles complete migration of your existing leads, customer databases, supplier contracts, B2B agent lists, itineraries, and financial history into DMC360deg without disrupting active bookings.",
+      },
     ],
   },
   {
@@ -141,6 +233,11 @@ export const products: Product[] = [
     shortTitle: "Real Estate 3D",
     tagline: "Experience Properties Before You Visit",
     subtitle: "Interactive 3D Property Visualisation & Sales CRM",
+    seoTitle: "Real Estate 3D Plot & CRM — Self-Hosted Alternative to Sell.Do | EdgeintelliTech",
+    seoDescription:
+      "Compare Real Estate 3D Plot & CRM vs Sell.Do. One-time purchase, self-hosted 3D layout walkthroughs, live plot inventory, WhatsApp CRM, and full data migration.",
+    seoKeywords:
+      "Real Estate 3D Plot vs Sell.Do, alternative for Sell.Do, Sell.Do alternative, self-hosted real estate CRM, 3D plot visualization software, one-time purchase real estate CRM, migrate data to Real Estate 3D",
     image: "/images/product-realestate-3d.jpg",
     imageAlt: "Real Estate 3D Plot and CRM platform displaying interactive 3D property masterplan and lead pipeline",
     overview:
@@ -216,7 +313,52 @@ export const products: Product[] = [
         description:
           "Monitor project performance, sales enquiries, plot availability, and conversion analytics in real time.",
       },
+      {
+        title: "Migrate All Your Existing Data",
+        description:
+          "Import existing buyer leads, plot inventories, pricing sheets, booking statuses, and follow-up histories from spreadsheets or legacy CRMs seamlessly.",
+      },
     ],
+    comparison: {
+      badge: "Real Estate 3D vs Sell.Do",
+      title: "A Self-Hosted 3D Alternative to Sell.Do",
+      subtitle:
+        "Eliminate per-user monthly CRM fees while giving buyers interactive 3D plot walkthroughs and keeping 100% of your lead data private.",
+      competitorName: "Sell.Do",
+      competitorUrl: "https://www.sell.do/",
+      rows: [
+        {
+          feature: "Pricing & Billing Model",
+          ours: "One-Time Purchase · Lifetime Access (Unlimited Team)",
+          competitor: "Per-User / Per-Month SaaS Subscription (Min. Seat Lock)",
+        },
+        {
+          feature: "Interactive 3D Plot Walkthrough",
+          ours: "Native 3D Layout Explorer & Live Plot Availability Map",
+          competitor: "2D Unit Matrix (3D Requires External Integrations)",
+        },
+        {
+          feature: "Hosting & Data Privacy",
+          ours: "Self-Hosted — 100% Private Buyer & Lead Database",
+          competitor: "Vendor-Managed Multi-Tenant Cloud",
+        },
+        {
+          feature: "WhatsApp & Enquiry Capture",
+          ours: "Built-In Plot-Specific WhatsApp & CRM Routing",
+          competitor: "Usage-Based Add-Ons for Telephony & WhatsApp",
+        },
+        {
+          feature: "Existing Data Migration",
+          ours: "Guided Migration of Leads, Plots & History Included",
+          competitor: "Standard Onboarding Setup",
+        },
+        {
+          feature: "New Feature Updates (AMC)",
+          ours: "Optional Minimal Fixed-Cost Annual AMC",
+          competitor: "Requires Ongoing Monthly Subscription",
+        },
+      ],
+    },
     businessValue:
       "Helps real estate businesses provide an immersive property-buying experience, improve buyer engagement, and convert online property enquiries into qualified sales opportunities.",
     industries: ["Real Estate Developers", "Land & Plot Promoters", "Township Planners", "Property Brokerages"],
@@ -233,6 +375,10 @@ export const products: Product[] = [
         q: "Can enquiries connect directly to our sales team's WhatsApp?",
         a: "Yes. Built-in WhatsApp integration routes plot-specific buyer enquiries straight to assigned sales representatives alongside full CRM lead tracking.",
       },
+      {
+        q: "How does Real Estate 3D Plot & CRM compare as an alternative to Sell.Do?",
+        a: "Instead of paying per-user monthly SaaS fees like Sell.Do, Real Estate 3D Plot & CRM is a one-time purchase with lifetime access, native 3D plot walkthroughs, and complete self-hosted data privacy.",
+      },
     ],
   },
   {
@@ -244,6 +390,11 @@ export const products: Product[] = [
     shortTitle: "Virtual Material Studio",
     tagline: "Visualise Before You Build",
     subtitle: "3D Home Design & Interior Material Visualisation Platform",
+    seoTitle: "Virtual Material Studio — Self-Hosted Alternative to TilesView & Roomvo | EdgeintelliTech",
+    seoDescription:
+      "Compare Virtual Material Studio vs TilesView & Roomvo. One-time purchase 2D-to-3D home design, tile & paint studio, self-hosted brand catalog, and full catalog migration.",
+    seoKeywords:
+      "Virtual Material Studio vs TilesView, alternative for TilesView, Roomvo alternative, 3D tile visualizer software, one-time purchase tile studio, self-hosted paint and tile visualizer, migrate catalog to Virtual Material Studio",
     image: "/images/product-virtual-material-studio.jpg",
     imageAlt: "Virtual Material Studio 3D home design software previewing tiles and wall paints",
     overview:
@@ -319,7 +470,52 @@ export const products: Product[] = [
         description:
           "Allow tile and paint manufacturers or retail showrooms to showcase their live product catalogues.",
       },
+      {
+        title: "Migrate All Your Existing Catalog & Designs",
+        description:
+          "Bulk import your existing tile SKUs, surface textures, paint shade codes, and showroom assets into Virtual Material Studio with zero downtime.",
+      },
     ],
+    comparison: {
+      badge: "Virtual Material Studio vs TilesView",
+      title: "A Self-Hosted Alternative to TilesView & Roomvo",
+      subtitle:
+        "Own your 3D tile and paint visualizer outright with a one-time license instead of paying recurring monthly SaaS fees per showroom or domain.",
+      competitorName: "TilesView / Roomvo",
+      competitorUrl: "https://www.tilesview.ai/",
+      rows: [
+        {
+          feature: "Pricing & Billing Model",
+          ours: "One-Time Purchase · Lifetime Access (Zero Monthly Fees)",
+          competitor: "Monthly / Tiered Enterprise SaaS Subscription",
+        },
+        {
+          feature: "2D Floor Plan to 3D Home",
+          ours: "Built-In 2D Floor Plan Drawer + Walkable 3D Home",
+          competitor: "Pre-Built Templates or Static Photo Overlays",
+        },
+        {
+          feature: "Tile, Paint & Flooring Studio",
+          ours: "Unified Tile, Wall Paint & Flooring 3D Studio",
+          competitor: "Surface-Specific Add-On Tiers",
+        },
+        {
+          feature: "Hosting & Brand Ownership",
+          ours: "Self-Hosted on Your Own Domain & Infrastructure",
+          competitor: "Vendor-Hosted SaaS Infrastructure",
+        },
+        {
+          feature: "Catalog & SKU Migration",
+          ours: "Guided Import of Existing Tile SKUs & Textures Included",
+          competitor: "Tier-Based SKU / Catalog Caps",
+        },
+        {
+          feature: "New Feature Updates (AMC)",
+          ours: "Optional Minimal Fixed-Cost Annual AMC",
+          competitor: "Included Only During Active Subscription",
+        },
+      ],
+    },
     businessValue:
       "Helps tile showrooms, paint dealers, interior designers, architects, and homeowners make confident material selection decisions through realistic 3D visualisation.",
     industries: ["Tile & Flooring Showrooms", "Paint Manufacturers", "Interior Designers", "Architects & Builders"],
@@ -336,6 +532,10 @@ export const products: Product[] = [
         q: "Can designs be shared with architects or showroom staff?",
         a: "Yes. Users can save their material selections and share a direct project view with architects, contractors, or showroom consultants.",
       },
+      {
+        q: "Why choose Virtual Material Studio as an alternative to TilesView or Roomvo?",
+        a: "Virtual Material Studio combines a custom 2D-to-3D home builder with tile and paint studios under a one-time, self-hosted lifetime license — eliminating recurring SaaS fees.",
+      },
     ],
   },
   {
@@ -347,6 +547,11 @@ export const products: Product[] = [
     shortTitle: "POS Multi-Store",
     tagline: "One Platform. Every Store. Complete Control.",
     subtitle: "Retail & Inventory Management System",
+    seoTitle: "POS Multi-Store System — Self-Hosted Alternative to Zoho POS & Gofrugal | EdgeintelliTech",
+    seoDescription:
+      "Compare POS Multi-Store vs Zoho POS & Gofrugal. One-time purchase multi-branch retail POS, barcode & GST billing, inventory transfers, and full store data migration.",
+    seoKeywords:
+      "POS Multi-Store vs Zoho POS, alternative for Zoho POS, Gofrugal alternative, self-hosted multi-store POS, one-time purchase retail POS, GST billing multi-branch POS, migrate data to POS Multi-Store",
     image: "/images/product-pos-multistore.jpg",
     imageAlt: "POS Multi-Store Management System franchise and retail dashboard",
     overview:
@@ -437,7 +642,52 @@ export const products: Product[] = [
         description:
           "Monitor overall business performance across all stores in real time.",
       },
+      {
+        title: "Migrate All Your Existing Store & Stock Data",
+        description:
+          "Migrate existing product SKUs, Code-128 barcodes, supplier ledgers, customer loyalty records, and branch stock levels into POS Multi-Store cleanly.",
+      },
     ],
+    comparison: {
+      badge: "POS Multi-Store vs Zoho POS / Gofrugal",
+      title: "A Self-Hosted Alternative to Zoho POS & Gofrugal",
+      subtitle:
+        "Scale across unlimited retail branches and franchises with a one-time purchase — without per-location or per-register monthly SaaS fees.",
+      competitorName: "Zoho POS / Gofrugal",
+      competitorUrl: "https://www.zoho.com/pos/",
+      rows: [
+        {
+          feature: "Pricing & Billing Model",
+          ours: "One-Time Purchase · Lifetime Access (No Per-Store SaaS)",
+          competitor: "Per-Location / Per-Register Monthly or Annual SaaS",
+        },
+        {
+          feature: "Hosting & Financial Privacy",
+          ours: "Self-Hosted — 100% Isolated Sales & GST Records",
+          competitor: "Vendor Cloud SaaS Infrastructure",
+        },
+        {
+          feature: "Multi-Store & Franchise Control",
+          ours: "Centralised Multi-Branch, Warehouse & GSTIN Management",
+          competitor: "Per-Branch Add-On Charges",
+        },
+        {
+          feature: "Barcode & GST Billing",
+          ours: "USB/Bluetooth/Camera Barcode + GST & Split Payments",
+          competitor: "Plan-Gated Transaction or Register Limits",
+        },
+        {
+          feature: "Existing Data Migration",
+          ours: "Full Guided SKU, Stock & Supplier Migration Included",
+          competitor: "Manual CSV / Paid Onboarding",
+        },
+        {
+          feature: "New Feature Updates (AMC)",
+          ours: "Optional Minimal Fixed-Cost Annual AMC",
+          competitor: "Tied to Ongoing SaaS Renewal",
+        },
+      ],
+    },
     businessValue:
       "Simplifies retail operations, improves inventory accuracy, provides centralised control over multiple stores, and helps business owners make data-driven decisions.",
     industries: ["Retail Chains & Franchises", "Apparel & Saree Showrooms", "Supermarkets & Boutiques", "Multi-Branch Warehouses"],
@@ -453,6 +703,10 @@ export const products: Product[] = [
       {
         q: "How are stock transfers and low-stock alerts handled across stores?",
         a: "Inventory Management tracks stock levels, inward receipts, inter-store transfers, and low-stock alerts in real time across every connected outlet.",
+      },
+      {
+        q: "How does POS Multi-Store compare as an alternative to Zoho POS or Gofrugal?",
+        a: "Unlike Zoho POS or Gofrugal's per-location/per-register recurring plans, POS Multi-Store is a one-time purchase with lifetime access, unlimited store scaling, and full self-hosted data privacy.",
       },
     ],
   },

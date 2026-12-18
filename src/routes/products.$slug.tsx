@@ -14,8 +14,8 @@ export const Route = createFileRoute("/products/$slug")({
   },
   head: ({ loaderData, params }) => {
     const p = loaderData?.product;
-    const title = p ? `${p.title} — EdgeintelliTech` : "Product — EdgeintelliTech";
-    const description = p ? `${p.tagline}. ${p.overview}` : "Product specification.";
+    const title = p ? (p.seoTitle ?? `${p.title} — EdgeintelliTech`) : "Product — EdgeintelliTech";
+    const description = p ? (p.seoDescription ?? `${p.tagline}. ${p.overview}`) : "Product specification.";
     const url = `${SITE_URL}/products/${params.slug}`;
     const image = p ? `${SITE_URL}${p.image}` : `${SITE_URL}/images/hero-enterprise.jpg`;
 
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/products/$slug")({
       meta: [
         { title },
         { name: "description", content: description },
+        ...(p?.seoKeywords ? [{ name: "keywords", content: p.seoKeywords }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "product" },
@@ -46,6 +47,23 @@ export const Route = createFileRoute("/products/$slug")({
                 image,
                 applicationCategory: p.category === "software" ? "BusinessApplication" : undefined,
                 operatingSystem: p.category === "software" ? "Web" : undefined,
+                featureList: p.features.map((f) => f.title),
+                offers:
+                  p.category === "software"
+                    ? {
+                        "@type": "Offer",
+                        description: "One-time purchase, self-hosted lifetime license (no recurring SaaS billing)",
+                        availability: "https://schema.org/InStock",
+                      }
+                    : undefined,
+                isSimilarTo: p.comparison
+                  ? {
+                      "@type": "SoftwareApplication",
+                      name: p.comparison.competitorName,
+                      url: p.comparison.competitorUrl,
+                      applicationCategory: "BusinessApplication",
+                    }
+                  : undefined,
                 brand: { "@type": "Brand", name: "EdgeintelliTech" },
                 manufacturer: { "@type": "Organization", name: "EdgeintelliTech", url: SITE_URL },
                 url,
@@ -236,6 +254,71 @@ function ProductDetail() {
           </div>
         </div>
       </section>
+
+      {/* Competitor Comparison Table (e.g., DMC360deg vs Sembark) */}
+      {p.comparison && (
+        <section className="border-b border-border bg-white">
+          <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-3xl">
+                <div className="text-xs font-mono uppercase tracking-widest text-[#1E3A8A]">
+                  § {p.comparison.badge}
+                </div>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#0F172A] md:text-4xl">
+                  {p.comparison.title}
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {p.comparison.subtitle}
+                </p>
+              </div>
+              <Link
+                to="/contact"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#1E3A8A] px-6 py-3 text-xs font-semibold text-white hover:bg-[#2563EB]"
+              >
+                Migrate Existing Data to {p.shortTitle} <ArrowUpRight className="size-4" />
+              </Link>
+            </div>
+
+            <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-background shadow-sm">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[680px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-border bg-[#0F172A] text-white">
+                      <th className="px-6 py-4 text-xs font-mono uppercase tracking-wider text-white/80">
+                        Capability
+                      </th>
+                      <th className="bg-[#1E3A8A] px-6 py-4 text-sm font-semibold text-white">
+                        {p.shortTitle} (Self-Hosted · One-Time)
+                      </th>
+                      <th className="px-6 py-4 text-sm font-semibold text-white/85">
+                        {p.comparison.competitorName} (SaaS Subscription)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border bg-white text-sm">
+                    {p.comparison.rows.map((row) => (
+                      <tr key={row.feature} className="hover:bg-background/60">
+                        <td className="px-6 py-4 font-semibold text-[#0F172A]">
+                          {row.feature}
+                        </td>
+                        <td className="bg-brand-soft/45 px-6 py-4 font-medium text-[#1E3A8A]">
+                          <span className="inline-flex items-start gap-2">
+                            <Check className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                            <span>{row.ours}</span>
+                          </span>
+                        </td>
+                        <td className="px-6 py-4 text-muted-foreground">
+                          {row.competitor}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Self-Hosted Lifetime Ownership */}
       <SelfHostedOwnership compact />
