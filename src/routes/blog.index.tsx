@@ -29,6 +29,24 @@ export const Route = createFileRoute("/blog/")({
       },
     ],
     links: [{ rel: "canonical", href: SITE_URL + "/blog" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "EdgeintelliTech Engineering Blog & Insights",
+          url: SITE_URL + "/blog",
+          publisher: { "@type": "Organization", name: "EdgeintelliTech", url: SITE_URL },
+          blogPost: articles.map((a) => ({
+            "@type": "BlogPosting",
+            headline: a.title,
+            description: a.summary,
+            url: `${SITE_URL}/blog/${a.slug}`,
+          })),
+        }),
+      },
+    ],
   }),
   component: BlogIndexPage,
 });

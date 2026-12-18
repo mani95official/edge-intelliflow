@@ -1,14 +1,4 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="fav-slash-grad-1" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#000DFF"/>
-      <stop offset="100%" stop-color="#2563EB"/>
-    </linearGradient>
-    <linearGradient id="fav-slash-grad-2" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#000DFF"/>
-      <stop offset="100%" stop-color="#3B82F6"/>
-    </linearGradient>
-  </defs>
-  <path d="M186 64H264L154 448H76L186 64Z" fill="url(#fav-slash-grad-1)"/>
-  <path d="M371 64H449L339 448H261L371 64Z" fill="url(#fav-slash-grad-2)"/>
+  <path d="M186 64H264L154 448H76L186 64Z" fill="#1E3A8A"/>
+  <path d="M371 64H449L339 448H261L371 64Z" fill="#1E3A8A"/>
 </svg>

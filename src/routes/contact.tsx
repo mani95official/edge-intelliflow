@@ -30,8 +30,21 @@ export const Route = createFileRoute("/contact")({
           "@type": "ContactPage",
           name: "Contact EdgeintelliTech",
           url: SITE_URL + "/contact",
-          email: "hello@edgeintellitech.com",
-          telephone: "+91-87546-33465",
+          mainEntity: {
+            "@type": "Organization",
+            name: "EdgeintelliTech",
+            url: SITE_URL,
+            email: "hello@edgeintellitech.com",
+            telephone: "+91-87546-33465",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Ramanys Mayuri, Saravanampatti",
+              addressLocality: "Coimbatore",
+              addressRegion: "Tamil Nadu",
+              postalCode: "641035",
+              addressCountry: "IN",
+            },
+          },
         }),
       },
     ],
@@ -49,6 +62,8 @@ const interestsList = [
   "Virtual Material Studio",
   "POS – Multi-Store Management System",
   "JalTrack / Solar Agriculture IoT",
+  "cPanel / VPS Server Hosting (Per Year)",
+  "Software AMC (New Feature Updates)",
 ];
 
 const contactSchema = z.object({

@@ -114,6 +114,31 @@ function ServicesPage() {
               </div>
             </div>
           ))}
+
+          {/* Managed cPanel & VPS Hosting Service Callout */}
+          <div className="scroll-mt-24 rounded-3xl border border-brand-tint bg-white p-6 shadow-sm md:p-10">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1 font-mono text-xs font-semibold text-brand">
+                  HOSTING · PER YEAR
+                </span>
+                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+                  Managed cPanel &amp; VPS Server Hosting
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  All EdgeintelliTech software platforms are one-time purchases with lifetime access — never SaaS-billed. When you need reliable infrastructure, we provide managed <strong className="text-foreground">cPanel</strong> and <strong className="text-foreground">VPS Hosting (Per Year)</strong> with full data privacy, SSL security, and optional minimal fixed-cost AMC for new feature updates.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link
+                  to={"/hosting" as any}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1E3A8A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2563EB]"
+                >
+                  Explore Hosting Plans <ArrowUpRight className="size-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

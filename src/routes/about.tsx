@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { SelfHostedOwnership } from "@/components/self-hosted-ownership";
 
 const SITE_URL = "https://edgeintellitech.com";
 
@@ -36,6 +37,18 @@ export const Route = createFileRoute("/about")({
           "@type": "AboutPage",
           name: "About EdgeintelliTech",
           url: SITE_URL + "/about",
+          mainEntity: {
+            "@type": "Organization",
+            name: "EdgeintelliTech",
+            url: SITE_URL,
+            founder: { "@type": "Person", name: "Manikandan Ramasmy", jobTitle: "Founder & CEO" },
+            employee: [
+              { "@type": "Person", name: "Manikandan Ramasmy", jobTitle: "Founder & CEO" },
+              { "@type": "Person", name: "Monika", jobTitle: "Chief Operating Officer (COO)" },
+              { "@type": "Person", name: "Methun", jobTitle: "R&D Trainee" },
+              { "@type": "Person", name: "Divya Prabha", jobTitle: "Sales and Marketing Strategist" },
+            ],
+          },
         }),
       },
     ],
@@ -89,7 +102,7 @@ const teamMembers = [
     name: "Divya Prabha",
     role: "Sales and Marketing Strategist",
     image: "/images/team/divya-prabha.svg",
-    bio: "Drives enterprise partnerships, product positioning, and go-to-market growth for our SaaS and IoT portfolio.",
+    bio: "Drives enterprise partnerships, product positioning, and go-to-market growth for our self-hosted lifetime software and IoT portfolio.",
   },
 ];
 
@@ -121,6 +134,9 @@ function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Self-Hosted Lifetime Ownership */}
+      <SelfHostedOwnership compact />
 
       {/* Mission Bento */}
       <section className="bg-background py-10 md:py-14">

@@ -168,50 +168,17 @@ export function Logo({ className, repeat = false, ...props }: LogoProps) {
 
         /* Hover interactions */
         .logo-container:hover .logo-slash-1 {
-          transform: translate(-10px, -6px);
-          filter: drop-shadow(0 0 8px rgba(0, 13, 255, 0.8));
+          opacity: 0.9;
         }
 
         .logo-container:hover .logo-slash-2 {
-          transform: translate(10px, 6px);
-          filter: drop-shadow(0 0 8px rgba(0, 13, 255, 0.8));
+          opacity: 0.9;
         }
 
         .logo-container:hover .logo-i-dot {
-          fill: #000DFF;
-          transform: translateY(-4px) scale(1.2);
-          filter: drop-shadow(0 0 6px rgba(0, 13, 255, 0.9));
+          fill: #2563EB;
         }
       `}</style>
-
-      <defs>
-        <linearGradient id="slash-grad-1" x1="0%" y1="100%" x2="0%" y2="0%">
-          <stop offset="0%" stopColor="#000DFF" />
-          <stop offset="0%" stopColor="#000DFF">
-            <animate attributeName="offset" values="-0.3; 1.0; 1.0" dur="2.5s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="0%" stopColor="#99bbff">
-            <animate attributeName="offset" values="-0.15; 1.15; 1.15" dur="2.5s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="0%" stopColor="#000DFF">
-            <animate attributeName="offset" values="0.0; 1.3; 1.3" dur="2.5s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="100%" stopColor="#000DFF" />
-        </linearGradient>
-        <linearGradient id="slash-grad-2" x1="0%" y1="100%" x2="0%" y2="0%">
-          <stop offset="0%" stopColor="#000DFF" />
-          <stop offset="0%" stopColor="#000DFF">
-            <animate attributeName="offset" values="-0.3; 1.0; 1.0" dur="2.5s" begin="0.5s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="0%" stopColor="#99bbff">
-            <animate attributeName="offset" values="-0.15; 1.15; 1.15" dur="2.5s" begin="0.5s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="0%" stopColor="#000DFF">
-            <animate attributeName="offset" values="0.0; 1.3; 1.3" dur="2.5s" begin="0.5s" repeatCount="indefinite" />
-          </stop>
-          <stop offset="100%" stopColor="#000DFF" />
-        </linearGradient>
-      </defs>
 
       {/* Edge */}
       {/* E */}
@@ -234,8 +201,8 @@ export function Logo({ className, repeat = false, ...props }: LogoProps) {
       <path className="logo-letter logo-letter-8" d="M943.5 191.5C929 191.5 916.417 188.417 905.75 182.25C895.083 175.917 886.75 167.167 880.75 156C874.917 144.833 872 132.083 872 117.75C872 103.25 874.917 90.4167 880.75 79.25C886.75 68.0833 895.083 59.3333 905.75 53C916.417 46.6667 929 43.5 943.5 43.5C953 43.5 961.833 45.3333 970 49C978.167 52.5 985.167 57.75 991 64.75C997 71.5833 1001.42 80 1004.25 90C1007.25 99.8333 1008.33 111.083 1007.5 123.75H882.5V107.25H1001.5L990.75 116.25C990.75 105.25 988.833 95.5833 985 87.25C981.167 78.9167 975.75 72.4167 968.75 67.75C961.75 62.9167 953.333 60.5 943.5 60.5C932.5 60.5 923.083 63 915.25 68C907.417 72.8333 901.417 79.5833 897.25 88.25C893.083 96.75 891 106.583 891 117.75C891 128.75 893.083 138.583 897.25 147.25C901.417 155.75 907.417 162.417 915.25 167.25C923.083 172.083 932.5 174.5 943.5 174.5C956.333 174.5 966.25 171.5 973.25 165.5C980.25 159.333 985.083 151.917 987.75 143.25H1007C1004.67 152.917 1000.67 161.333 995 168.5C989.333 175.667 982.167 181.333 973.5 185.5C964.833 189.5 954.833 191.5 943.5 191.5Z" fill="currentColor" />
 
       {/* Slashes for 'll' */}
-      <path className="logo-slash logo-slash-1" d="M1065.14 12.5H1100.64L1050.64 187.5H1015.14L1065.14 12.5Z" fill="url(#slash-grad-1)" />
-      <path className="logo-slash logo-slash-2" d="M1149.42 12.5H1184.92L1134.92 187.5H1099.42L1149.42 12.5Z" fill="url(#slash-grad-2)" />
+      <path className="logo-slash logo-slash-1" d="M1065.14 12.5H1100.64L1050.64 187.5H1015.14L1065.14 12.5Z" fill="#1E3A8A" />
+      <path className="logo-slash logo-slash-2" d="M1149.42 12.5H1184.92L1134.92 187.5H1099.42L1149.42 12.5Z" fill="#1E3A8A" />
 
       {/* i */}
       <path className="logo-i-stem" d="M1217.62 47.5H1235.87V187.5H1217.62V47.5Z" fill="currentColor" />

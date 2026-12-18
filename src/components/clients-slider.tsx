@@ -38,7 +38,8 @@ const clients: ClientItem[] = [
   },
   {
     name: "Students Hackathon",
-    domain: "Partner Program",
+    url: "https://www.studentshackathon.com/",
+    domain: "studentshackathon.com",
     logoSrc: "/images/clients/students-hackathon.png",
   },
 ];
@@ -48,11 +49,11 @@ const slides = [...clients, ...clients];
 
 export function ClientsSlider() {
   return (
-    <section className="bg-background" aria-labelledby="our-clients-heading">
+    <section className="border-b border-border bg-card" aria-labelledby="our-clients-heading">
       <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
+            <span className="rounded-full bg-[#1E3A8A] px-3.5 py-1 text-xs font-semibold text-white">
               Our Clients
             </span>
             <h2 id="our-clients-heading" className="text-sm font-medium text-muted-foreground">
@@ -64,14 +65,14 @@ export function ClientsSlider() {
             <button
               type="button"
               aria-label="Previous client"
-              className="clients-swiper-prev flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-sm hover:bg-foreground hover:text-background cursor-pointer"
+              className="clients-swiper-prev flex size-10 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-[#1E3A8A] hover:text-white cursor-pointer"
             >
               <ArrowLeft className="size-4" />
             </button>
             <button
               type="button"
               aria-label="Next client"
-              className="clients-swiper-next flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-sm hover:bg-foreground hover:text-background cursor-pointer"
+              className="clients-swiper-next flex size-10 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-[#1E3A8A] hover:text-white cursor-pointer"
             >
               <ArrowRight className="size-4" />
             </button>

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check } from "lucide-react";
 import { softwareProducts, iotProducts, products } from "@/lib/products-data";
+import { SelfHostedOwnership } from "@/components/self-hosted-ownership";
 
 const SITE_URL = "https://edgeintellitech.com";
 
@@ -70,11 +71,13 @@ function ProductsPage() {
               Enterprise <span className="text-brand">Software</span> &amp; Connected <span className="text-brand">IoT</span> Products.
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground md:text-lg">
-              Industry-specific software platforms and smart IoT hardware engineered for operational efficiency, real-time visibility, and measurable business ROI.
+              One-time purchase, self-hosted enterprise software with lifetime access — zero SaaS billing — alongside smart IoT hardware engineered for full data privacy and measurable ROI.
             </p>
           </div>
         </div>
       </section>
+
+      <SelfHostedOwnership compact />
 
       {/* Software Products */}
       <section className="bg-background py-10 md:py-14">

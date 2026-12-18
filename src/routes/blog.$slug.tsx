@@ -132,7 +132,7 @@ function BlogPostComponent() {
 
         {/* High-Intent Conversion CTA Card */}
         <section className="mt-10 rounded-[28px] bg-foreground text-background p-8 md:p-10 space-y-5 shadow-sm">
-          <div className="flex items-center gap-2 text-brand font-mono text-xs uppercase tracking-widest">
+          <div className="flex items-center gap-2 text-[#60A5FA] font-mono text-xs uppercase tracking-widest">
             <ShieldCheck className="size-5" />
             <span>EdgeintelliTech Engineering</span>
           </div>

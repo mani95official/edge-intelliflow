@@ -1,8 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Code2, Cpu, Brain, Radio, Home, Factory, Sprout, Zap, ShieldCheck, Wifi } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Code2,
+  Cpu,
+  Brain,
+  Radio,
+  Home,
+  Factory,
+  Sprout,
+  Zap,
+  Phone,
+  ChevronsRight,
+  Briefcase,
+  TrendingUp,
+  Layers,
+} from "lucide-react";
 import { services } from "@/lib/services-data";
 import { softwareProducts, iotProducts } from "@/lib/products-data";
 import { ClientsSlider } from "@/components/clients-slider";
+import { SelfHostedOwnership } from "@/components/self-hosted-ownership";
 
 const SITE_URL = "https://edgeintellitech.com";
 
@@ -16,12 +33,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Established technology partner for Next.js, Node.js, Python, Rapid Software Development, AI Model Development, and Smart IoT Device Development for Home, Industry, and Agriculture. Creators of DMC360deg, Real Estate 3D Plot & CRM, Virtual Material Studio, and JalTrack.",
+          "Established technology partner for Next.js, Node.js, Python, Rapid Software Development, AI Model Development, and Smart IoT Device Development for Home, Industry, and Agriculture. Creators of DMC360deg, Real Estate 3D Plot & CRM, Virtual Material Studio, POS Multi-Store, and JalTrack.",
       },
       {
         name: "keywords",
         content:
-          "Next.js development, Node.js backend, Python AI model development, Rapid Software Development, IoT development, Smart Device Development, Home Industry Agriculture IoT, DMC360deg Software, Real Estate 3D Plot and CRM, Virtual Material Studio, JalTrack, Solar Agriculture IoT",
+          "Next.js development, Node.js backend, Python AI model development, Rapid Software Development, IoT development, Smart Device Development, Home Industry Agriculture IoT, DMC360deg Software, Real Estate 3D Plot and CRM, Virtual Material Studio, POS Multi-Store, JalTrack, Solar Agriculture IoT",
       },
       {
         property: "og:title",
@@ -93,7 +110,7 @@ const technologies = [
   {
     name: "Next.js",
     category: "Web & SEO Architecture",
-    desc: "Server-rendered enterprise web applications, SaaS portals, and high-converting SEO platforms.",
+    desc: "Server-rendered enterprise web applications, self-hosted portals, and high-converting SEO platforms.",
     icon: Code2,
   },
   {
@@ -155,73 +172,65 @@ const featuredArticles = [
   },
 ];
 
+const serviceCardIcons = [Briefcase, TrendingUp, Layers];
+
 function HomePage() {
+  const topThreeServices = services.slice(0, 3);
+  const remainingServices = services.slice(3);
+
   return (
     <>
-      {/* CENTERED HERO WITH FLOATING PILLS & FULL-WIDTH BENTO SHOWCASE */}
-      <section className="bg-background pt-10 pb-8 md:pt-14">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="relative inline-block">
-              <div className="mb-3 flex flex-wrap items-center justify-center gap-2 md:mb-0">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
-                  <Wifi className="size-3.5 text-brand" /> intelligent
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
-                  <ShieldCheck className="size-3.5 text-brand" /> reliable
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
-                  always connected
-                </span>
+      {/* WHITE EXECUTIVE HERO */}
+      <section className="border-b border-border bg-white text-[#0F172A]">
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-brand-tint bg-brand-soft px-4 py-1.5 text-xs font-semibold text-[#1E3A8A]">
+                <span>●</span> Next.js · Node.js · Python · AI &amp; Smart IoT
               </div>
-              <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-foreground md:text-6xl lg:text-[64px]">
-                Smart technology for a connected world.
+              <h1 className="mt-6 text-4xl font-bold uppercase leading-[1.06] tracking-tight text-[#0F172A] md:text-5xl lg:text-6xl">
+                Next — Gen Top Notch{" "}
+                <span className="text-[#2563EB]">Software &amp; IoT</span> Solutions
               </h1>
-            </div>
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
-              Enterprise Software Services, Rapid Software Development, AI Model Engineering, and Smart IoT Solutions built with Next.js, Node.js, Python &amp; connected hardware.
-            </p>
-          </div>
-
-          {/* Full-width Bento Hero Showcase */}
-          <div className="relative mt-10 overflow-hidden rounded-[28px] bg-card shadow-sm">
-            <img
-              src="/images/hero-enterprise.jpg"
-              alt="EdgeintelliTech enterprise software engineering, AI systems, and IoT hardware laboratory"
-              className="h-[340px] w-full object-cover md:h-[460px]"
-              loading="eager"
-            />
-
-            {/* Bottom-left Floating Arrow Circle */}
-            <div className="absolute bottom-5 left-5 hidden items-center sm:flex">
-              <Link
-                to={"/products" as any}
-                aria-label="Explore products"
-                className="flex size-14 items-center justify-center rounded-full bg-card/95 text-foreground shadow-md hover:bg-foreground hover:text-background"
-              >
-                <ArrowUpRight className="size-6" />
-              </Link>
-            </div>
-
-            {/* Bottom-right Bento Cutout Card */}
-            <div className="m-4 rounded-2xl bg-card/95 p-5 shadow-md backdrop-blur-sm sm:absolute sm:right-5 sm:bottom-5 sm:m-0 sm:max-w-xs">
-              <p className="text-sm font-medium leading-snug text-foreground">
-                Software platforms &amp; IoT gateways for smarter connectivity.
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#475569] md:text-base">
+                EdgeintelliTech delivers Rapid Software Development, custom AI Model Engineering, and connected Smart Device Platforms for Home, Industry, and Agriculture — alongside one-time purchase, self-hosted Enterprise Software with lifetime access and Smart IoT products.
               </p>
-              <div className="mt-4 flex items-center gap-2">
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
                 <Link
                   to={"/products" as any}
-                  className="inline-flex items-center rounded-full bg-foreground px-5 py-2 text-xs font-medium text-background hover:bg-brand"
+                  className="inline-flex items-center gap-3 rounded-full border border-[#0F172A] bg-[#0F172A] py-1.5 pl-5 pr-1.5 text-sm font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB]"
                 >
-                  details
+                  <span>Explore Products</span>
+                  <span className="flex size-8 items-center justify-center rounded-full bg-[#2563EB] text-white">
+                    <ChevronsRight className="size-4" />
+                  </span>
                 </Link>
-                <Link
-                  to={"/products" as any}
-                  aria-label="View product details"
-                  className="flex size-8 items-center justify-center rounded-full bg-foreground text-background hover:bg-brand"
-                >
-                  <ArrowUpRight className="size-4" />
-                </Link>
+
+                <a href="tel:+918754633465" className="inline-flex items-center gap-3 group">
+                  <span className="flex size-11 items-center justify-center rounded-full border border-brand-tint bg-brand-soft text-[#1E3A8A]">
+                    <Phone className="size-4" />
+                  </span>
+                  <span className="text-left">
+                    <span className="block text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                      Call Us
+                    </span>
+                    <span className="block text-sm font-semibold text-[#0F172A] group-hover:text-[#2563EB]">
+                      +91 87546 33465
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-3xl border border-border bg-secondary shadow-xl">
+                <img
+                  src="/images/hero-enterprise.jpg"
+                  alt="EdgeintelliTech enterprise software engineering, AI systems, and IoT hardware laboratory"
+                  className="aspect-[16/10] w-full object-cover"
+                  loading="eager"
+                />
               </div>
             </div>
           </div>
@@ -231,210 +240,118 @@ function HomePage() {
       {/* OUR CLIENTS SLIDER */}
       <ClientsSlider />
 
-      {/* CENTERED STATEMENT & 3-COLUMN ASYMMETRIC BENTO GRID */}
-      <section className="bg-background py-10 md:py-14">
+      {/* SERVICES SECTION (WHITE / LIME / DEEP FOREST 3-CARD LAYOUT) */}
+      <section className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
-              <span>Enterprise Software, AI &amp; IoT for Homes &amp; Businesses</span>
+          <div className="grid items-end gap-6 md:grid-cols-12">
+            <div className="md:col-span-7">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]">
+                ✻ Our Services
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl">
+                Essential capabilities for modern business success
+              </h2>
+            </div>
+            <div className="md:col-span-5 flex flex-col items-start md:items-end gap-4">
+              <p className="text-sm leading-relaxed text-muted-foreground md:text-right">
+                Integrated Software Services, Rapid MVP Delivery, AI Model Engineering, and Smart IoT Development built for measurable enterprise growth.
+              </p>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-1 text-xs font-medium text-background hover:bg-brand"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2 text-xs font-semibold text-white hover:bg-[#2563EB] hover:text-white"
               >
-                learn more
+                All Services <ChevronsRight className="size-3.5" />
               </Link>
             </div>
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl">
-              Connecting <span className="underline decoration-2 underline-offset-4">devices</span>,
-              <br />
-              empowering automation.
-            </h2>
           </div>
 
-          {/* 3-Column Bento Grid matching reference */}
-          <div className="mt-12 grid gap-5 lg:grid-cols-12">
-            {/* Left Wide Image Bento Card */}
-            <div className="lg:col-span-6 flex flex-col">
-              <div className="mb-3 flex items-center gap-2">
-                <span className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
-                  About EdgeintelliTech
-                </span>
-                <Link
-                  to="/about"
-                  aria-label="About EdgeintelliTech"
-                  className="flex size-7 items-center justify-center rounded-full bg-card text-foreground shadow-sm hover:bg-foreground hover:text-background"
+          {/* 3-Card Asymmetric Color Treatment matching reference */}
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {topThreeServices.map((s, idx) => {
+              const Icon = serviceCardIcons[idx] ?? Briefcase;
+              const isLime = idx === 1;
+              const isDark = idx === 2;
+
+              return (
+                <div
+                  key={s.slug}
+                  className={`flex flex-col justify-between rounded-3xl p-8 shadow-sm ${
+                    isLime
+                      ? "bg-[#2563EB] text-white"
+                      : isDark
+                        ? "bg-[#0F172A] text-white"
+                        : "bg-card text-foreground border border-border/60"
+                  }`}
                 >
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </div>
-              <div className="relative flex-1 overflow-hidden rounded-3xl bg-card shadow-sm min-h-[300px]">
-                <img
-                  src="/images/service-software-rapid.jpg"
-                  alt="EdgeintelliTech software and AI engineering team"
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/75 to-transparent p-7 flex flex-col justify-center max-w-sm">
-                  <h3 className="text-2xl font-semibold leading-tight text-foreground md:text-3xl">
-                    Smart, secure &amp; seamless.
-                  </h3>
-                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground md:text-sm">
-                    Rapid Software Development, custom AI models, and connected hardware — built under one roof.
-                  </p>
-                  <div className="mt-5 flex items-center gap-2">
-                    <Link
-                      to="/about"
-                      className="inline-flex items-center rounded-full bg-card px-4 py-1.5 text-xs font-medium text-foreground shadow-sm hover:bg-foreground hover:text-background"
+                  <div>
+                    <div
+                      className={`flex size-12 items-center justify-center rounded-2xl ${
+                        isLime
+                          ? "bg-[#0F172A]/10 text-white"
+                          : isDark
+                            ? "bg-white/10 text-[#60A5FA]"
+                            : "bg-background text-[#1E3A8A]"
+                      }`}
                     >
-                      details
-                    </Link>
-                    <Link
-                      to="/about"
-                      aria-label="About details"
-                      className="flex size-7 items-center justify-center rounded-full bg-card text-foreground shadow-sm hover:bg-foreground hover:text-background"
+                      <Icon className="size-6" />
+                    </div>
+                    <h3 className="mt-6 text-2xl font-semibold leading-snug">{s.title}</h3>
+                    <p
+                      className={`mt-3 text-sm leading-relaxed ${
+                        isLime
+                          ? "text-white/80"
+                          : isDark
+                            ? "text-white/80"
+                            : "text-muted-foreground"
+                      }`}
                     >
-                      <ArrowUpRight className="size-3.5" />
+                      {s.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-8">
+                    <Link
+                      to={`/services/${s.slug}` as any}
+                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold ${
+                        isLime
+                          ? "bg-[#0F172A] text-white hover:bg-white hover:text-[#0F172A]"
+                          : isDark
+                            ? "bg-[#2563EB] text-white hover:bg-white hover:text-[#0F172A]"
+                            : "bg-background text-foreground border border-border hover:bg-[#0F172A] hover:text-white"
+                      }`}
+                    >
+                      Explore More <ChevronsRight className="size-3.5" />
                     </Link>
                   </div>
                 </div>
-                <Link
-                  to="/services"
-                  aria-label="Explore services"
-                  className="absolute right-4 bottom-4 flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-md hover:bg-foreground hover:text-background"
-                >
-                  <ArrowUpRight className="size-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Middle Card: Our Solutions / Services */}
-            <div className="lg:col-span-3 flex flex-col">
-              <div className="mb-3">
-                <span className="inline-block rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
-                  Our solutions
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col items-center justify-center rounded-3xl bg-card p-7 text-center shadow-sm">
-                <h3 className="text-xl font-semibold leading-snug text-foreground">
-                  Smarter solutions for every industry.
-                </h3>
-                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                  From Rapid Software Delivery &amp; AI Models to Smart Home, Industry &amp; Agriculture IoT.
-                </p>
-                <Link
-                  to="/services"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-medium text-background hover:bg-brand"
-                >
-                  Explore <ArrowUpRight className="size-3.5" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Card: Products Showcase */}
-            <div className="lg:col-span-3 flex flex-col">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="rounded-full bg-card px-3.5 py-1 text-xs font-medium text-foreground shadow-sm">
-                  Our products
-                </span>
-                <Link
-                  to={"/products" as any}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:text-brand"
-                >
-                  View all <ArrowUpRight className="size-3.5" />
-                </Link>
-              </div>
-              <div className="flex flex-1 flex-col items-center justify-between rounded-3xl bg-card p-6 text-center shadow-sm">
-                <Link
-                  to={"/products" as any}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-1 text-xs font-medium text-foreground hover:bg-foreground hover:text-background"
-                >
-                  7 Flagship Products
-                </Link>
-                <div className="my-4 w-full overflow-hidden rounded-2xl bg-background">
-                  <img
-                    src="/images/iot-jaltrack.jpg"
-                    alt="JalTrack Smart Water IoT Product"
-                    className="aspect-[16/10] w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-foreground">Ready to deploy.</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    DMC360deg, Real Estate 3D, Virtual Material Studio, POS Multi-Store &amp; IoT.
-                  </p>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
 
-          <div className="mt-6 text-center">
-            <Link
-              to="/services"
-              className="inline-flex items-center rounded-full bg-foreground px-5 py-1.5 text-xs font-medium text-background hover:bg-brand"
-            >
-              view all
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-background py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="inline-block rounded-full bg-card px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand shadow-sm">
-                01 — Services
-              </span>
-              <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-                Software Services, Rapid Delivery &amp; IoT Engineering.
-              </h2>
-            </div>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-foreground hover:text-background"
-            >
-              All services <ArrowUpRight className="size-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
+          {/* Remaining IoT & Smart Device Services */}
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {remainingServices.map((s) => (
               <Link
                 key={s.slug}
                 to={`/services/${s.slug}` as any}
-                className="flex flex-col overflow-hidden rounded-3xl bg-card shadow-sm hover:shadow-md"
+                className="flex flex-col justify-between rounded-3xl border border-border/60 bg-card p-8 shadow-sm hover:border-[#1E3A8A]"
               >
-                <div className="aspect-[16/9] w-full overflow-hidden bg-secondary">
-                  <img
-                    src={s.image}
-                    alt={s.imageAlt}
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
-                    <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-brand font-semibold">{s.number}</span>
-                    <span>{s.stack.slice(0, 3).join(" · ")}</span>
-                  </div>
-                  <h3 className="mt-3 text-xl font-semibold text-foreground">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
-                  <ul className="mt-4 space-y-1.5 border-t border-border/60 pt-4 text-xs text-muted-foreground">
-                    {s.items.slice(0, 3).map((item) => (
-                      <li key={item} className="flex items-center gap-2">
-                        <Check className="size-3.5 shrink-0 text-brand" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground">
-                    <span className="rounded-full bg-foreground px-4 py-1.5 text-xs text-background">details</span>
-                    <span className="flex size-7 items-center justify-center rounded-full bg-background text-foreground">
-                      <ArrowUpRight className="size-3.5" />
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="rounded-full bg-brand-soft px-3 py-1 font-mono text-xs font-semibold text-[#1E3A8A]">
+                      {s.number} · {s.tagline}
                     </span>
+                    <ArrowUpRight className="size-4 text-[#1E3A8A]" />
                   </div>
+                  <h3 className="mt-4 text-2xl font-semibold text-foreground">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
+                </div>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {s.items.slice(0, 4).map((item) => (
+                    <span key={item} className="rounded-full bg-background px-3 py-1 text-xs text-foreground">
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </Link>
             ))}
@@ -442,15 +359,109 @@ function HomePage() {
         </div>
       </section>
 
+      {/* WHO WE ARE / ABOUT BENTO SECTION */}
+      <section className="bg-card py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            {/* Left Photo & Lime Stat Bento */}
+            <div className="lg:col-span-6 space-y-5">
+              <div className="overflow-hidden rounded-3xl bg-background">
+                <img
+                  src="/images/service-software-rapid.jpg"
+                  alt="EdgeintelliTech software and AI engineering team"
+                  className="aspect-[16/10] w-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="grid grid-cols-12 gap-5">
+                <div className="col-span-5 flex flex-col justify-center rounded-3xl bg-[#2563EB] p-6 text-center text-white">
+                  <div className="text-3xl font-bold md:text-4xl">7+</div>
+                  <div className="mt-2 text-xs font-semibold leading-snug">
+                    Flagship Software &amp; IoT Products
+                  </div>
+                </div>
+                <div className="col-span-7 overflow-hidden rounded-3xl bg-background">
+                  <img
+                    src="/images/iot-prototype.jpg"
+                    alt="EdgeintelliTech IoT hardware engineering workbench"
+                    className="h-full w-full object-cover min-h-[140px]"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Who We Are Content */}
+            <div className="lg:col-span-6">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]">
+                ✻ Who We Are
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl">
+                Comprehensive solution for enterprise excellence
+              </h2>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
+                EdgeintelliTech unites Next.js, Node.js, Python, custom AI model development, and smart IoT hardware engineering under one roof — helping businesses launch scalable software platforms and connected automation systems faster.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-6">
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2563EB] py-2 pl-5 pr-2 text-sm font-semibold text-white hover:bg-[#0F172A] hover:text-white"
+                >
+                  <span>More About Us</span>
+                  <span className="flex size-7 items-center justify-center rounded-full bg-[#0F172A] text-white">
+                    <ChevronsRight className="size-4" />
+                  </span>
+                </Link>
+
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/images/team/manikandan.svg"
+                    alt="Manikandan Ramasmy"
+                    className="size-11 rounded-full object-cover border border-border"
+                  />
+                  <div>
+                    <div className="text-sm font-semibold text-foreground">Manikandan Ramasmy</div>
+                    <div className="text-xs text-muted-foreground">Founder &amp; CEO at EdgeintelliTech</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl bg-background p-5">
+                  <div className="text-sm font-semibold text-foreground">3 Smart IoT Sectors</div>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    Smart Home (JalTrack), Industrial Automation, and Solar-Powered Agriculture IoT.
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-background p-5">
+                  <div className="text-sm font-semibold text-foreground">Core Engineering Stack</div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {["Next.js", "Node.js", "Python", "AI Models", "IoT"].map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-card px-2.5 py-0.5 text-[11px] font-medium text-foreground border border-border"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CORE TECHNOLOGIES */}
-      <section className="bg-background py-14 md:py-20">
+      <section className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="inline-block rounded-full bg-card px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand shadow-sm">
-                02 — Core Technologies
-              </span>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]">
+                ✻ Core Technologies
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">
                 Modern engineering stack from cloud to device.
               </h2>
             </div>
@@ -463,12 +474,12 @@ function HomePage() {
             {technologies.map((tech) => {
               const Icon = tech.icon;
               return (
-                <div key={tech.name} className="rounded-3xl bg-card p-7 shadow-sm">
+                <div key={tech.name} className="rounded-3xl border border-border/60 bg-card p-7 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-brand-soft px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-brand">
+                    <span className="rounded-full bg-brand-soft px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-[#1E3A8A]">
                       {tech.category}
                     </span>
-                    <div className="flex size-10 items-center justify-center rounded-full bg-background text-brand">
+                    <div className="flex size-10 items-center justify-center rounded-full bg-background text-[#1E3A8A]">
                       <Icon className="size-5" />
                     </div>
                   </div>
@@ -481,8 +492,8 @@ function HomePage() {
 
           {/* Smart Device Sectors Bar */}
           <div className="mt-6 grid gap-5 md:grid-cols-3">
-            <div className="flex items-start gap-4 rounded-3xl bg-card p-6 shadow-sm">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+            <div className="flex items-start gap-4 rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[#1E3A8A]">
                 <Home className="size-5" />
               </div>
               <div>
@@ -492,8 +503,8 @@ function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-3xl bg-card p-6 shadow-sm">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+            <div className="flex items-start gap-4 rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[#1E3A8A]">
                 <Factory className="size-5" />
               </div>
               <div>
@@ -503,8 +514,8 @@ function HomePage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-3xl bg-card p-6 shadow-sm">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+            <div className="flex items-start gap-4 rounded-3xl border border-border/60 bg-card p-6 shadow-sm">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[#1E3A8A]">
                 <Sprout className="size-5" />
               </div>
               <div>
@@ -519,22 +530,25 @@ function HomePage() {
       </section>
 
       {/* SOFTWARE PRODUCTS */}
-      <section className="bg-background py-14 md:py-20">
+      <section className="bg-card py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="inline-block rounded-full bg-card px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand shadow-sm">
-                03 — Software Products
-              </span>
-              <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
-                Industry-specific software platforms built for scale.
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]">
+                ✻ Software Products
+              </div>
+              <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
+                Self-hosted software built for lifetime ownership.
               </h2>
+              <p className="mt-2.5 max-w-2xl text-sm text-muted-foreground">
+                No monthly SaaS billing — one-time purchase with lifetime access, full data privacy, optional annual cPanel/VPS hosting, and minimal fixed-cost AMC for new features.
+              </p>
             </div>
             <Link
               to={"/products" as any}
-              className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-foreground hover:text-background"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] hover:text-white"
             >
-              All products <ArrowUpRight className="size-4" />
+              All Products <ChevronsRight className="size-4" />
             </Link>
           </div>
 
@@ -542,10 +556,10 @@ function HomePage() {
             {softwareProducts.map((p, idx) => (
               <div
                 key={p.slug}
-                className="grid items-center gap-8 rounded-3xl bg-card p-6 shadow-sm md:grid-cols-12 md:p-8"
+                className="grid items-center gap-8 rounded-3xl border border-border/60 bg-background p-6 md:grid-cols-12 md:p-8"
               >
                 <div className={`md:col-span-6 ${idx % 2 === 1 ? "md:order-2" : ""}`}>
-                  <div className="overflow-hidden rounded-2xl bg-background">
+                  <div className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm">
                     <img
                       src={p.image}
                       alt={p.imageAlt}
@@ -555,16 +569,16 @@ function HomePage() {
                   </div>
                 </div>
                 <div className={`md:col-span-6 ${idx % 2 === 1 ? "md:order-1" : ""}`}>
-                  <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-mono uppercase tracking-wider text-brand">
+                  <span className="inline-block rounded-full bg-[#2563EB] px-3 py-1 text-xs font-semibold text-white">
                     {p.number} · {p.subtitle}
                   </span>
                   <h3 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">{p.title}</h3>
-                  <p className="mt-1 text-sm font-medium text-brand">{p.tagline}</p>
+                  <p className="mt-1 text-sm font-medium text-[#1E3A8A]">{p.tagline}</p>
                   <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p.overview}</p>
                   <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {p.features.slice(0, 6).map((f) => (
                       <div key={f.title} className="flex items-start gap-2 text-xs text-foreground">
-                        <Check className="size-3.5 shrink-0 text-brand mt-0.5" />
+                        <Check className="size-3.5 shrink-0 text-[#1E3A8A] mt-0.5" />
                         <span>{f.title}</span>
                       </div>
                     ))}
@@ -572,13 +586,13 @@ function HomePage() {
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <Link
                       to={`/products/${p.slug}` as any}
-                      className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-brand"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#2563EB] hover:text-white"
                     >
                       Explore {p.shortTitle} <ArrowUpRight className="size-4" />
                     </Link>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground hover:bg-foreground hover:text-background"
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground hover:border-[#1E3A8A]"
                     >
                       Request Demo
                     </Link>
@@ -590,29 +604,32 @@ function HomePage() {
         </div>
       </section>
 
+      {/* SELF-HOSTED LIFETIME OWNERSHIP & HOSTING PILLARS */}
+      <SelfHostedOwnership />
+
       {/* IOT PRODUCTS */}
-      <section className="bg-background py-14 md:py-20">
+      <section className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="inline-block rounded-full bg-card px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand shadow-sm">
-                04 — IoT Products &amp; Smart Solutions
-              </span>
-              <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]">
+                ✻ IoT Products &amp; Smart Solutions
+              </div>
+              <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight md:text-5xl">
                 Connected hardware, solar sensors &amp; custom IoT.
               </h2>
             </div>
             <Link
               to={"/products" as any}
-              className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-foreground hover:text-background"
+              className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#2563EB] hover:text-white"
             >
-              All IoT solutions <ArrowUpRight className="size-4" />
+              All IoT Solutions <ChevronsRight className="size-4" />
             </Link>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {iotProducts.map((p) => (
-              <div key={p.slug} className="flex flex-col overflow-hidden rounded-3xl bg-card shadow-sm hover:shadow-md">
+              <div key={p.slug} className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-sm">
                 <div className="aspect-[16/10] w-full overflow-hidden bg-secondary">
                   <img
                     src={p.image}
@@ -622,7 +639,7 @@ function HomePage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <span className="inline-block w-fit rounded-full bg-brand-soft px-3 py-0.5 text-[11px] font-mono uppercase tracking-wider text-brand">
+                  <span className="inline-block w-fit rounded-full bg-brand-soft px-3 py-0.5 text-[11px] font-mono uppercase tracking-wider text-[#1E3A8A]">
                     {p.number} · {p.categoryLabel}
                   </span>
                   <h3 className="mt-3 text-xl font-semibold text-foreground">{p.title}</h3>
@@ -631,7 +648,7 @@ function HomePage() {
                   <ul className="mt-5 space-y-2 border-t border-border/60 pt-4 text-xs text-foreground">
                     {p.features.slice(0, 5).map((f) => (
                       <li key={f.title} className="flex items-start gap-2">
-                        <Check className="size-3.5 shrink-0 text-brand mt-0.5" />
+                        <Check className="size-3.5 shrink-0 text-[#1E3A8A] mt-0.5" />
                         <span>{f.title}</span>
                       </li>
                     ))}
@@ -639,7 +656,7 @@ function HomePage() {
                   <div className="mt-auto pt-6">
                     <Link
                       to={`/products/${p.slug}` as any}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:bg-brand"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563EB] hover:text-white"
                     >
                       View Specifications <ArrowUpRight className="size-4" />
                     </Link>
@@ -652,22 +669,22 @@ function HomePage() {
       </section>
 
       {/* INSIGHTS */}
-      <section className="bg-background py-14 md:py-20">
+      <section className="bg-card py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="inline-block rounded-full bg-card px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-brand shadow-sm">
-                05 — Engineering Insights
-              </span>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+              <div className="text-xs font-semibold uppercase tracking-widest text-[#1E3A8A]">
+                ✻ Engineering Insights
+              </div>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
                 Technical Articles &amp; Architecture Guides
               </h2>
             </div>
             <Link
               to="/blog"
-              className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 text-sm font-medium text-foreground shadow-sm hover:bg-foreground hover:text-background"
+              className="inline-flex items-center gap-2 rounded-full bg-background px-5 py-2.5 text-xs font-semibold text-foreground border border-border hover:bg-[#0F172A] hover:text-white"
             >
-              All articles <ArrowUpRight className="size-4" />
+              All articles <ChevronsRight className="size-4" />
             </Link>
           </div>
 
@@ -676,11 +693,11 @@ function HomePage() {
               <Link
                 key={article.slug}
                 to={`/blog/${article.slug}` as any}
-                className="flex flex-col justify-between rounded-3xl bg-card p-6 shadow-sm hover:shadow-md"
+                className="flex flex-col justify-between rounded-3xl border border-border/60 bg-background p-6 hover:border-[#1E3A8A]"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                    <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-brand">{article.category}</span>
+                    <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[#1E3A8A]">{article.category}</span>
                     <span>{article.date}</span>
                   </div>
                   <h3 className="mt-4 text-lg font-semibold leading-snug text-foreground">
@@ -690,9 +707,9 @@ function HomePage() {
                     {article.summary}
                   </p>
                 </div>
-                <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground">
-                  <span className="rounded-full bg-background px-3.5 py-1 text-xs">Read article</span>
-                  <ArrowUpRight className="size-4 text-brand" />
+                <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#1E3A8A]">
+                  <span>Read article</span>
+                  <ArrowUpRight className="size-4" />
                 </div>
               </Link>
             ))}
@@ -700,24 +717,23 @@ function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-background pb-16 pt-6">
+      {/* DARK FOREST CTA */}
+      <section className="bg-background py-14">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-foreground p-8 text-background md:flex-row md:items-center md:p-14">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-[28px] bg-[#0F172A] p-8 text-white md:flex-row md:items-center md:p-14">
             <div>
               <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
                 Ready to deploy our products or build your custom platform?
               </h2>
-              <p className="mt-3 max-w-2xl text-sm text-background/70 md:text-base">
+              <p className="mt-3 max-w-2xl text-sm text-white/75 md:text-base">
                 Speak with our engineering team about Software Services, Rapid Software Development, AI Models, or Smart IoT Solutions.
               </p>
             </div>
             <Link
               to="/contact"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-card px-7 py-4 text-sm font-medium text-foreground hover:bg-brand hover:text-white"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2563EB] px-7 py-4 text-sm font-semibold text-white hover:bg-white hover:text-[#0F172A]"
             >
-              Get started
-              <ArrowUpRight className="size-4" />
+              Book Consultation <ChevronsRight className="size-4" />
             </Link>
           </div>
         </div>

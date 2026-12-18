@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { products, type Product } from "@/lib/products-data";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { SelfHostedOwnership } from "@/components/self-hosted-ownership";
 
 const SITE_URL = "https://edgeintellitech.com";
 
@@ -44,8 +45,22 @@ export const Route = createFileRoute("/products/$slug")({
                 description: p.overview,
                 image,
                 applicationCategory: p.category === "software" ? "BusinessApplication" : undefined,
+                operatingSystem: p.category === "software" ? "Web" : undefined,
                 brand: { "@type": "Brand", name: "EdgeintelliTech" },
+                manufacturer: { "@type": "Organization", name: "EdgeintelliTech", url: SITE_URL },
                 url,
+              }),
+            },
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL + "/" },
+                  { "@type": "ListItem", position: 2, name: "Products", item: SITE_URL + "/products" },
+                  { "@type": "ListItem", position: 3, name: p.title, item: url },
+                ],
               }),
             },
             {
@@ -221,6 +236,9 @@ function ProductDetail() {
           </div>
         </div>
       </section>
+
+      {/* Self-Hosted Lifetime Ownership */}
+      <SelfHostedOwnership compact />
 
       {/* FAQs */}
       <section className="border-b border-border bg-background">

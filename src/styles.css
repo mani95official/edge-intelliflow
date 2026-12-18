@@ -35,29 +35,29 @@
 
 :root {
   --radius: 1rem;
-  --background: #F4F4F5;
-  --foreground: #111111;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
   --card: #FFFFFF;
-  --card-foreground: #111111;
+  --card-foreground: #0F172A;
   --popover: #FFFFFF;
-  --popover-foreground: #111111;
-  --primary: #111111;
+  --popover-foreground: #0F172A;
+  --primary: #0F172A;
   --primary-foreground: #FFFFFF;
-  --secondary: #E4E4E7;
-  --secondary-foreground: #111111;
-  --muted: #ECECEE;
-  --muted-foreground: #52525B;
-  --accent: oklch(0.42 0.31 265);
-  --accent-foreground: oklch(1 0 0);
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #475569;
+  --accent: #1E3A8A;
+  --accent-foreground: #FFFFFF;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.42 0.31 265);
-  --brand: #000DFF;
-  --grid-line: oklch(0.93 0 0);
-  --brand-soft: color-mix(in oklab, #000DFF 8%, white);
-  --brand-tint: color-mix(in oklab, #000DFF 14%, white);
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #1E3A8A;
+  --brand: #1E3A8A;
+  --grid-line: #E2E8F0;
+  --brand-soft: #EFF6FF;
+  --brand-tint: #DBEAFE;
 }
 
 @layer base {
@@ -83,19 +83,19 @@
 }
 
 @utility text-brand {
-  color: #000DFF;
+  color: #1E3A8A;
 }
 
 @utility bg-brand {
-  background-color: #000DFF;
+  background-color: #1E3A8A;
 }
 
 @utility border-brand {
-  border-color: #000DFF;
+  border-color: #1E3A8A;
 }
 
 @utility ring-brand {
-  --tw-ring-color: #000DFF;
+  --tw-ring-color: #1E3A8A;
 }
 
 @utility bg-brand-soft {
@@ -107,12 +107,11 @@
 }
 
 @utility border-brand-tint {
-  border-color: color-mix(in oklab, #000DFF 30%, transparent);
+  border-color: #BFDBFE;
 }
 
 @utility text-brand-strong {
-  color: #000DFF;
-  text-shadow: 0 0 1px color-mix(in oklab, #000DFF 30%, transparent);
+  color: #1E3A8A;
 }
 
 @utility grid-bg {
