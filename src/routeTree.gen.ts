@@ -9,77 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TrainingRouteImport } from './routes/training'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as ProductsRouteImport } from './routes/products'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as LandingRouteImport } from './routes/landing'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TrainingIndexRouteImport } from './routes/training.index'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LandingRouteImport } from './routes/landing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TrainingRouteImport } from './routes/training'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as TrainingSlugRouteImport } from './routes/training.$slug'
-import { Route as ServicesProductDevelopmentRouteImport } from './routes/services.product-development'
-import { Route as ServicesMobileWebRouteImport } from './routes/services.mobile-web'
-import { Route as ServicesIndustrialAutomationRouteImport } from './routes/services.industrial-automation'
-import { Route as ServicesHealthcareRouteImport } from './routes/services.healthcare'
-import { Route as ServicesEmbeddedSystemsRouteImport } from './routes/services.embedded-systems'
-import { Route as ServicesEdgeAiTinymlRouteImport } from './routes/services.edge-ai-tinyml'
-import { Route as ServicesCloudBackendRouteImport } from './routes/services.cloud-backend'
-import { Route as ServicesAiotRouteImport } from './routes/services.aiot'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
-import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as ServicesAiotRouteImport } from './routes/services.aiot'
+import { Route as ServicesCloudBackendRouteImport } from './routes/services.cloud-backend'
+import { Route as ServicesEdgeAiTinymlRouteImport } from './routes/services.edge-ai-tinyml'
+import { Route as ServicesEmbeddedSystemsRouteImport } from './routes/services.embedded-systems'
+import { Route as ServicesHealthcareRouteImport } from './routes/services.healthcare'
+import { Route as ServicesIndustrialAutomationRouteImport } from './routes/services.industrial-automation'
+import { Route as ServicesMobileWebRouteImport } from './routes/services.mobile-web'
+import { Route as ServicesProductDevelopmentRouteImport } from './routes/services.product-development'
+import { Route as TrainingIndexRouteImport } from './routes/training.index'
+import { Route as TrainingSlugRouteImport } from './routes/training.$slug'
 
-const TrainingRoute = TrainingRouteImport.update({
-  id: '/training',
-  path: '/training',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProductsRoute = ProductsRouteImport.update({
-  id: '/products',
-  path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LandingRoute = LandingRouteImport.update({
-  id: '/landing',
-  path: '/landing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -87,45 +47,104 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrainingIndexRoute = TrainingIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TrainingRoute,
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ServicesRoute,
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ProductsIndexRoute = ProductsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProductsRoute,
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainingRoute = TrainingRouteImport.update({
+  id: '/training',
+  path: '/training',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => BlogRoute,
 } as any)
-const TrainingSlugRoute = TrainingSlugRouteImport.update({
+const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => TrainingRoute,
+  getParentRoute: () => BlogRoute,
 } as any)
-const ServicesProductDevelopmentRoute =
-  ServicesProductDevelopmentRouteImport.update({
-    id: '/product-development',
-    path: '/product-development',
-    getParentRoute: () => ServicesRoute,
-  } as any)
-const ServicesMobileWebRoute = ServicesMobileWebRouteImport.update({
-  id: '/mobile-web',
-  path: '/mobile-web',
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesAiotRoute = ServicesAiotRouteImport.update({
+  id: '/aiot',
+  path: '/aiot',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesCloudBackendRoute = ServicesCloudBackendRouteImport.update({
+  id: '/cloud-backend',
+  path: '/cloud-backend',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesEdgeAiTinymlRoute = ServicesEdgeAiTinymlRouteImport.update({
+  id: '/edge-ai-tinyml',
+  path: '/edge-ai-tinyml',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesEmbeddedSystemsRoute = ServicesEmbeddedSystemsRouteImport.update({
+  id: '/embedded-systems',
+  path: '/embedded-systems',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesHealthcareRoute = ServicesHealthcareRouteImport.update({
+  id: '/healthcare',
+  path: '/healthcare',
   getParentRoute: () => ServicesRoute,
 } as any)
 const ServicesIndustrialAutomationRoute =
@@ -134,45 +153,26 @@ const ServicesIndustrialAutomationRoute =
     path: '/industrial-automation',
     getParentRoute: () => ServicesRoute,
   } as any)
-const ServicesHealthcareRoute = ServicesHealthcareRouteImport.update({
-  id: '/healthcare',
-  path: '/healthcare',
+const ServicesMobileWebRoute = ServicesMobileWebRouteImport.update({
+  id: '/mobile-web',
+  path: '/mobile-web',
   getParentRoute: () => ServicesRoute,
 } as any)
-const ServicesEmbeddedSystemsRoute = ServicesEmbeddedSystemsRouteImport.update({
-  id: '/embedded-systems',
-  path: '/embedded-systems',
-  getParentRoute: () => ServicesRoute,
+const ServicesProductDevelopmentRoute =
+  ServicesProductDevelopmentRouteImport.update({
+    id: '/product-development',
+    path: '/product-development',
+    getParentRoute: () => ServicesRoute,
+  } as any)
+const TrainingIndexRoute = TrainingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TrainingRoute,
 } as any)
-const ServicesEdgeAiTinymlRoute = ServicesEdgeAiTinymlRouteImport.update({
-  id: '/edge-ai-tinyml',
-  path: '/edge-ai-tinyml',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesCloudBackendRoute = ServicesCloudBackendRouteImport.update({
-  id: '/cloud-backend',
-  path: '/cloud-backend',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesAiotRoute = ServicesAiotRouteImport.update({
-  id: '/aiot',
-  path: '/aiot',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ServicesSlugRoute = ServicesSlugRouteImport.update({
+const TrainingSlugRoute = TrainingSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
-  getParentRoute: () => ServicesRoute,
-} as any)
-const ProductsSlugRoute = ProductsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProductsRoute,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  getParentRoute: () => TrainingRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -361,67 +361,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/training': {
-      id: '/training'
-      path: '/training'
-      fullPath: '/training'
-      preLoaderRoute: typeof TrainingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/products': {
-      id: '/products'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/landing': {
-      id: '/landing'
-      path: '/landing'
-      fullPath: '/landing'
-      preLoaderRoute: typeof LandingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -431,33 +375,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/training/': {
-      id: '/training/'
-      path: '/'
-      fullPath: '/training/'
-      preLoaderRoute: typeof TrainingIndexRouteImport
-      parentRoute: typeof TrainingRoute
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/services/': {
-      id: '/services/'
-      path: '/'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof ServicesRoute
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/products/': {
-      id: '/products/'
-      path: '/'
-      fullPath: '/products/'
-      preLoaderRoute: typeof ProductsIndexRouteImport
-      parentRoute: typeof ProductsRoute
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/training': {
+      id: '/training'
+      path: '/training'
+      fullPath: '/training'
+      preLoaderRoute: typeof TrainingRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/': {
       id: '/blog/'
@@ -466,67 +445,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
     }
-    '/training/$slug': {
-      id: '/training/$slug'
+    '/blog/$slug': {
+      id: '/blog/$slug'
       path: '/$slug'
-      fullPath: '/training/$slug'
-      preLoaderRoute: typeof TrainingSlugRouteImport
-      parentRoute: typeof TrainingRoute
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
     }
-    '/services/product-development': {
-      id: '/services/product-development'
-      path: '/product-development'
-      fullPath: '/services/product-development'
-      preLoaderRoute: typeof ServicesProductDevelopmentRouteImport
-      parentRoute: typeof ServicesRoute
+    '/products/': {
+      id: '/products/'
+      path: '/'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
     }
-    '/services/mobile-web': {
-      id: '/services/mobile-web'
-      path: '/mobile-web'
-      fullPath: '/services/mobile-web'
-      preLoaderRoute: typeof ServicesMobileWebRouteImport
-      parentRoute: typeof ServicesRoute
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof ProductsRoute
     }
-    '/services/industrial-automation': {
-      id: '/services/industrial-automation'
-      path: '/industrial-automation'
-      fullPath: '/services/industrial-automation'
-      preLoaderRoute: typeof ServicesIndustrialAutomationRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/healthcare': {
-      id: '/services/healthcare'
-      path: '/healthcare'
-      fullPath: '/services/healthcare'
-      preLoaderRoute: typeof ServicesHealthcareRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/embedded-systems': {
-      id: '/services/embedded-systems'
-      path: '/embedded-systems'
-      fullPath: '/services/embedded-systems'
-      preLoaderRoute: typeof ServicesEmbeddedSystemsRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/edge-ai-tinyml': {
-      id: '/services/edge-ai-tinyml'
-      path: '/edge-ai-tinyml'
-      fullPath: '/services/edge-ai-tinyml'
-      preLoaderRoute: typeof ServicesEdgeAiTinymlRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/cloud-backend': {
-      id: '/services/cloud-backend'
-      path: '/cloud-backend'
-      fullPath: '/services/cloud-backend'
-      preLoaderRoute: typeof ServicesCloudBackendRouteImport
-      parentRoute: typeof ServicesRoute
-    }
-    '/services/aiot': {
-      id: '/services/aiot'
-      path: '/aiot'
-      fullPath: '/services/aiot'
-      preLoaderRoute: typeof ServicesAiotRouteImport
+    '/services/': {
+      id: '/services/'
+      path: '/'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof ServicesRoute
     }
     '/services/$slug': {
@@ -536,19 +480,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof ServicesRoute
     }
-    '/products/$slug': {
-      id: '/products/$slug'
-      path: '/$slug'
-      fullPath: '/products/$slug'
-      preLoaderRoute: typeof ProductsSlugRouteImport
-      parentRoute: typeof ProductsRoute
+    '/services/aiot': {
+      id: '/services/aiot'
+      path: '/aiot'
+      fullPath: '/services/aiot'
+      preLoaderRoute: typeof ServicesAiotRouteImport
+      parentRoute: typeof ServicesRoute
     }
-    '/blog/$slug': {
-      id: '/blog/$slug'
+    '/services/cloud-backend': {
+      id: '/services/cloud-backend'
+      path: '/cloud-backend'
+      fullPath: '/services/cloud-backend'
+      preLoaderRoute: typeof ServicesCloudBackendRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/edge-ai-tinyml': {
+      id: '/services/edge-ai-tinyml'
+      path: '/edge-ai-tinyml'
+      fullPath: '/services/edge-ai-tinyml'
+      preLoaderRoute: typeof ServicesEdgeAiTinymlRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/embedded-systems': {
+      id: '/services/embedded-systems'
+      path: '/embedded-systems'
+      fullPath: '/services/embedded-systems'
+      preLoaderRoute: typeof ServicesEmbeddedSystemsRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/healthcare': {
+      id: '/services/healthcare'
+      path: '/healthcare'
+      fullPath: '/services/healthcare'
+      preLoaderRoute: typeof ServicesHealthcareRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/industrial-automation': {
+      id: '/services/industrial-automation'
+      path: '/industrial-automation'
+      fullPath: '/services/industrial-automation'
+      preLoaderRoute: typeof ServicesIndustrialAutomationRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/mobile-web': {
+      id: '/services/mobile-web'
+      path: '/mobile-web'
+      fullPath: '/services/mobile-web'
+      preLoaderRoute: typeof ServicesMobileWebRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/product-development': {
+      id: '/services/product-development'
+      path: '/product-development'
+      fullPath: '/services/product-development'
+      preLoaderRoute: typeof ServicesProductDevelopmentRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/training/': {
+      id: '/training/'
+      path: '/'
+      fullPath: '/training/'
+      preLoaderRoute: typeof TrainingIndexRouteImport
+      parentRoute: typeof TrainingRoute
+    }
+    '/training/$slug': {
+      id: '/training/$slug'
       path: '/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      fullPath: '/training/$slug'
+      preLoaderRoute: typeof TrainingSlugRouteImport
+      parentRoute: typeof TrainingRoute
     }
   }
 }

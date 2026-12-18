@@ -54,8 +54,17 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
-        {/* Left Desktop Nav */}
-        <nav ref={navRef} className="hidden items-center gap-6 md:flex" aria-label="Primary Navigation">
+        {/* Left Brand Logo */}
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-foreground"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <Logo className="h-7 w-auto" />
+        </Link>
+
+        {/* Right Desktop Navigation & CTA */}
+        <nav ref={navRef} className="relative hidden items-center gap-6 md:flex" aria-label="Primary Navigation">
           <Link
             to="/"
             className="text-sm font-medium text-muted-foreground hover:text-foreground"
@@ -67,7 +76,7 @@ export function SiteHeader() {
 
           {/* Services Link + Dropdown */}
           <div
-            className="relative flex items-center gap-1"
+            className="flex items-center gap-1"
             onMouseEnter={() => handleMouseEnter("services")}
             onMouseLeave={handleMouseLeave}
           >
@@ -92,7 +101,7 @@ export function SiteHeader() {
             </button>
 
             {openDropdown === "services" && (
-              <div className="absolute top-full left-0 pt-3 w-[640px]">
+              <div className="absolute top-full right-0 pt-3 w-[640px]">
                 <div className="rounded-3xl border border-border/60 bg-card p-5 shadow-xl">
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <div className="flex items-center gap-2">
@@ -165,7 +174,7 @@ export function SiteHeader() {
 
           {/* Products Link + Dropdown */}
           <div
-            className="relative flex items-center gap-1"
+            className="flex items-center gap-1"
             onMouseEnter={() => handleMouseEnter("products")}
             onMouseLeave={handleMouseLeave}
           >
@@ -190,7 +199,7 @@ export function SiteHeader() {
             </button>
 
             {openDropdown === "products" && (
-              <div className="absolute top-full left-0 pt-3 w-[680px]">
+              <div className="absolute top-full right-0 pt-3 w-[680px]">
                 <div className="rounded-3xl border border-border/60 bg-card p-5 shadow-xl">
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <div className="flex items-center gap-2">
@@ -259,19 +268,6 @@ export function SiteHeader() {
           >
             About
           </Link>
-        </nav>
-
-        {/* Centered Brand Logo */}
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-foreground"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <Logo className="h-7 w-auto" />
-        </Link>
-
-        {/* Right Desktop CTA */}
-        <div className="hidden items-center gap-5 md:flex">
           <Link
             to="/blog"
             className="text-sm font-medium text-muted-foreground hover:text-foreground"
@@ -292,7 +288,7 @@ export function SiteHeader() {
           >
             Get started
           </Link>
-        </div>
+        </nav>
 
         {/* Mobile Menu Button */}
         <button
