@@ -416,12 +416,12 @@ function HomePage() {
 
                 <div className="flex items-center gap-3">
                   <img
-                    src="/images/team/manikandan.svg"
-                    alt="Manikandan Ramasmy"
-                    className="size-11 rounded-full object-cover border border-border"
+                    src="/images/team/manikandan.jpg"
+                    alt="Manikandan Ramasamy"
+                    className="size-11 rounded-full object-cover object-top border border-border"
                   />
                   <div>
-                    <div className="text-sm font-semibold text-foreground">Manikandan Ramasmy</div>
+                    <div className="text-sm font-semibold text-foreground">Manikandan Ramasamy</div>
                     <div className="text-xs text-muted-foreground">Founder &amp; CEO at EdgeintelliTech</div>
                   </div>
                 </div>

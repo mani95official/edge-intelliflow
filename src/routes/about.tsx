@@ -1,6 +1,14 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { SelfHostedOwnership } from "@/components/self-hosted-ownership";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
 const SITE_URL = "https://edgeintellitech.com";
 
@@ -41,12 +49,11 @@ export const Route = createFileRoute("/about")({
             "@type": "Organization",
             name: "EdgeintelliTech",
             url: SITE_URL,
-            founder: { "@type": "Person", name: "Manikandan Ramasmy", jobTitle: "Founder & CEO" },
+            founder: { "@type": "Person", name: "Manikandan Ramasamy", jobTitle: "Founder & CEO" },
             employee: [
-              { "@type": "Person", name: "Manikandan Ramasmy", jobTitle: "Founder & CEO" },
-              { "@type": "Person", name: "Monika", jobTitle: "Chief Operating Officer (COO)" },
+              { "@type": "Person", name: "Manikandan Ramasamy", jobTitle: "Founder & CEO" },
               { "@type": "Person", name: "Methun", jobTitle: "R&D Trainee" },
-              { "@type": "Person", name: "Divya Prabha", jobTitle: "Sales and Marketing Strategist" },
+              { "@type": "Person", name: "Dhivya Prabha", jobTitle: "Sales and Marketing Strategist" },
             ],
           },
         }),
@@ -79,34 +86,61 @@ const principles = [
   },
 ];
 
-const teamMembers = [
+type TeamMember = {
+  name: string;
+  role: string;
+  image: string;
+  bio: string;
+  details: string;
+  focusAreas: string[];
+};
+
+const teamMembers: TeamMember[] = [
   {
-    name: "Manikandan Ramasmy",
+    name: "Manikandan Ramasamy",
     role: "Founder & CEO",
-    image: "/images/team/manikandan.svg",
+    image: "/images/team/manikandan.jpg",
     bio: "Leads software architecture, AI model strategy, and smart IoT product engineering across EdgeintelliTech.",
-  },
-  {
-    name: "Monika",
-    role: "Chief Operating Officer (COO)",
-    image: "/images/team/monika.svg",
-    bio: "Oversees enterprise delivery operations, client success, and multi-project execution across software and IoT teams.",
+    details:
+      "Architects full-stack enterprise systems in Next.js, Node.js, and Python alongside custom AI models and connected Smart IoT platforms for Home, Industry, and Agriculture. Oversees product engineering for DMC360deg, Real Estate 3D Plot & CRM, Virtual Material Studio, POS Multi-Store, and JalTrack.",
+    focusAreas: [
+      "Enterprise Software Architecture",
+      "AI Model & Edge AI Strategy",
+      "Smart IoT Product Engineering",
+      "Rapid MVP & Delivery",
+    ],
   },
   {
     name: "Methun",
     role: "R&D Trainee",
     image: "/images/team/methun.svg",
     bio: "Supports embedded hardware prototyping, IoT sensor testing, and AI model experimentation.",
+    details:
+      "Works closely with the hardware and AI engineering team on ESP32/STM32 sensor calibration, solar-powered agriculture telemetry testing, PCB validation, and TinyML model benchmarking.",
+    focusAreas: [
+      "Embedded Hardware Prototyping",
+      "IoT Sensor Calibration",
+      "TinyML & Edge AI Testing",
+    ],
   },
   {
-    name: "Divya Prabha",
+    name: "Dhivya Prabha",
     role: "Sales and Marketing Strategist",
-    image: "/images/team/divya-prabha.svg",
+    image: "/images/team/dhivya-prabha.jpg",
     bio: "Drives enterprise partnerships, product positioning, and go-to-market growth for our self-hosted lifetime software and IoT portfolio.",
+    details:
+      "Leads go-to-market strategy and client advisory for EdgeintelliTech's one-time purchase, self-hosted software model — helping travel DMCs, real estate developers, showrooms, and retail chains transition from recurring SaaS billing to full data ownership with annual cPanel/VPS hosting and AMC.",
+    focusAreas: [
+      "Self-Hosted Lifetime Licensing",
+      "Enterprise Client Partnerships",
+      "Go-To-Market & Product Positioning",
+      "Hosting & AMC Advisory",
+    ],
   },
 ];
 
 function AboutPage() {
+  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   return (
     <>
       {/* Centered Hero + Bento Image */}
@@ -203,14 +237,19 @@ function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {teamMembers.map((member) => (
-              <div key={member.name} className="overflow-hidden rounded-3xl bg-card shadow-sm">
+              <button
+                key={member.name}
+                type="button"
+                onClick={() => setSelectedMember(member)}
+                className="group overflow-hidden rounded-3xl border border-transparent bg-card text-left shadow-sm transition-colors hover:border-[#1E3A8A]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]"
+              >
                 <div className="aspect-[6/5] w-full overflow-hidden bg-secondary">
                   <img
                     src={member.image}
                     alt={`${member.name} — ${member.role}`}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                     loading="lazy"
                   />
                 </div>
@@ -218,14 +257,75 @@ function AboutPage() {
                   <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand">
                     {member.role}
                   </span>
-                  <h3 className="mt-3 text-xl font-semibold text-foreground">{member.name}</h3>
+                  <h3 className="mt-3 text-xl font-semibold text-foreground group-hover:text-[#1E3A8A]">
+                    {member.name}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E3A8A]">
+                    View Profile <ArrowUpRight className="size-3.5" />
+                  </div>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Team Member Details Modal */}
+      <Dialog open={!!selectedMember} onOpenChange={(open) => !open && setSelectedMember(null)}>
+        <DialogContent className="w-[95vw] max-w-3xl sm:max-w-3xl rounded-3xl border-border bg-white p-0 overflow-hidden">
+          {selectedMember && (
+            <div className="grid sm:grid-cols-12">
+              <div className="sm:col-span-5 bg-secondary">
+                <img
+                  src={selectedMember.image}
+                  alt={`${selectedMember.name} — ${selectedMember.role}`}
+                  className="h-72 w-full object-cover object-top sm:h-full sm:min-h-[420px]"
+                />
+              </div>
+              <div className="sm:col-span-7 flex flex-col justify-between p-7 md:p-9">
+                <div>
+                  <DialogHeader className="text-left">
+                    <span className="inline-block w-fit rounded-full bg-brand-soft px-3.5 py-1 text-xs font-medium text-[#1E3A8A]">
+                      {selectedMember.role}
+                    </span>
+                    <DialogTitle className="mt-3 text-2xl font-semibold text-[#0F172A] md:text-3xl">
+                      {selectedMember.name}
+                    </DialogTitle>
+                    <DialogDescription className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                      {selectedMember.details}
+                    </DialogDescription>
+                  </DialogHeader>
+
+                  <div className="mt-6">
+                    <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                      Key Focus Areas
+                    </div>
+                    <ul className="mt-3 space-y-2">
+                      {selectedMember.focusAreas.map((area) => (
+                        <li key={area} className="flex items-center gap-2.5 text-sm font-medium text-[#0F172A]">
+                          <Check className="size-4 shrink-0 text-[#2563EB]" />
+                          <span>{area}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-5 border-t border-border">
+                  <Link
+                    to="/contact"
+                    onClick={() => setSelectedMember(null)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1E3A8A] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2563EB]"
+                  >
+                    Connect with our team <ArrowUpRight className="size-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Rounded Dark CTA */}
       <section className="bg-background pt-6 pb-16">

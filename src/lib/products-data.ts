@@ -138,7 +138,7 @@ export const products: Product[] = [
           "Generate real-time business, financial, employee, sales, and operational performance reports.",
       },
       {
-        title: "Migrate All Your Existing Data to DMC360",
+        title: "Migrate existing data to this product",
         description:
           "Zero-hassle guided migration of your existing leads, customer profiles, supplier contracts, itineraries, quotations, invoices, and B2B agent records from spreadsheets or legacy SaaS CRMs into DMC360deg.",
       },
@@ -314,7 +314,7 @@ export const products: Product[] = [
           "Monitor project performance, sales enquiries, plot availability, and conversion analytics in real time.",
       },
       {
-        title: "Migrate All Your Existing Data",
+        title: "Migrate existing data to this product",
         description:
           "Import existing buyer leads, plot inventories, pricing sheets, booking statuses, and follow-up histories from spreadsheets or legacy CRMs seamlessly.",
       },
@@ -471,7 +471,7 @@ export const products: Product[] = [
           "Allow tile and paint manufacturers or retail showrooms to showcase their live product catalogues.",
       },
       {
-        title: "Migrate All Your Existing Catalog & Designs",
+        title: "Migrate existing data to this product",
         description:
           "Bulk import your existing tile SKUs, surface textures, paint shade codes, and showroom assets into Virtual Material Studio with zero downtime.",
       },
@@ -643,7 +643,7 @@ export const products: Product[] = [
           "Monitor overall business performance across all stores in real time.",
       },
       {
-        title: "Migrate All Your Existing Store & Stock Data",
+        title: "Migrate existing data to this product",
         description:
           "Migrate existing product SKUs, Code-128 barcodes, supplier ledgers, customer loyalty records, and branch stock levels into POS Multi-Store cleanly.",
       },
